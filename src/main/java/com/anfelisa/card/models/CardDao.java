@@ -28,7 +28,7 @@ public class CardDao extends AbstractCardDao {
 				"SELECT c.cardid, given, wanted, cardauthor, cardindex, c.categoryid, rootcategoryid, priority, s.scheduleddate as next, s.ef, s.interval, s.count, s.lastquality "
 						+ "FROM public.card c "
 						+ "inner join scheduledcard s on c.cardid = s.cardid "
-						+ "WHERE s.boxid = :boxid and s.scheduleddate is not null and s.quality is null "
+						+ "WHERE s.boxid = :boxid "
 						+ "ORDER BY scheduleddate, given")
 				.bind("boxid", boxId)
 				.map(new CardWithStatisticsMapper()).list();
@@ -41,7 +41,6 @@ public class CardDao extends AbstractCardDao {
 				+ "(select count(sc.scheduledcardid) from scheduledcard sc "
 				+ "inner join card c on sc.cardid = c.cardid "
 				+ "where boxid = :boxid "
-				+ "and quality is null and scheduleddate is not null "
 				+ "and c.categoryid = :categoryid "
 				+ "and (:priority is null OR c.priority = :priority))) as nonScheduledCardCount")
 				.bind("categoryid", categoryId)
@@ -55,8 +54,6 @@ public class CardDao extends AbstractCardDao {
 		return  handle.getHandle().createQuery("select * from scheduledcard sc "
 				+ "inner join card c on sc.cardid = c.cardid\n"
 				+ "where boxid = :boxid "
-				+ "and quality is null "
-				+ "and scheduleddate is not null "
 				+ "and c.categoryid = :categoryid "
 				+ "and (:priority is null OR c.priority = :priority)")
 				.bind("categoryid", categoryId)

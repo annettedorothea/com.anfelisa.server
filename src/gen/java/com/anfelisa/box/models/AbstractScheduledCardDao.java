@@ -18,7 +18,7 @@ import java.util.Optional;
 public class AbstractScheduledCardDao {
 	
 	public void insert(PersistenceHandle handle, com.anfelisa.box.models.ScheduledCardModel scheduledCardModel) {
-		Update statement = handle.getHandle().createUpdate("INSERT INTO \"scheduledcard\" (scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality, quality, scoreddate) VALUES (:scheduledcardid, :cardid, :boxid, :createddate, :ef, :interval, :n, :count, :scheduleddate, :lastquality, :quality, :scoreddate)");
+		Update statement = handle.getHandle().createUpdate("INSERT INTO \"scheduledcard\" (scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality, scoreddate) VALUES (:scheduledcardid, :cardid, :boxid, :createddate, :ef, :interval, :n, :count, :scheduleddate, :lastquality, :scoreddate)");
 		statement.bind("scheduledcardid", scheduledCardModel.getScheduledCardId());
 		statement.bind("cardid", scheduledCardModel.getCardId());
 		statement.bind("boxid", scheduledCardModel.getBoxId());
@@ -29,14 +29,13 @@ public class AbstractScheduledCardDao {
 		statement.bind("count", scheduledCardModel.getCount());
 		statement.bind("scheduleddate", scheduledCardModel.getScheduledDate());
 		statement.bind("lastquality", scheduledCardModel.getLastQuality());
-		statement.bind("quality", scheduledCardModel.getQuality());
 		statement.bind("scoreddate", scheduledCardModel.getScoredDate());
 		statement.execute();
 	}
 	
 	
 	public void updateByScheduledCardId(PersistenceHandle handle, com.anfelisa.box.models.ScheduledCardModel scheduledCardModel) {
-		Update statement = handle.getHandle().createUpdate("UPDATE \"scheduledcard\" SET scheduledcardid = :scheduledcardid, cardid = :cardid, boxid = :boxid, createddate = :createddate, ef = :ef, interval = :interval, n = :n, count = :count, scheduleddate = :scheduleddate, lastquality = :lastquality, quality = :quality, scoreddate = :scoreddate WHERE scheduledcardid = :scheduledcardid");
+		Update statement = handle.getHandle().createUpdate("UPDATE \"scheduledcard\" SET scheduledcardid = :scheduledcardid, cardid = :cardid, boxid = :boxid, createddate = :createddate, ef = :ef, interval = :interval, n = :n, count = :count, scheduleddate = :scheduleddate, lastquality = :lastquality, scoreddate = :scoreddate WHERE scheduledcardid = :scheduledcardid");
 		statement.bind("scheduledcardid", scheduledCardModel.getScheduledCardId());
 		statement.bind("cardid", scheduledCardModel.getCardId());
 		statement.bind("boxid", scheduledCardModel.getBoxId());
@@ -47,7 +46,6 @@ public class AbstractScheduledCardDao {
 		statement.bind("count", scheduledCardModel.getCount());
 		statement.bind("scheduleddate", scheduledCardModel.getScheduledDate());
 		statement.bind("lastquality", scheduledCardModel.getLastQuality());
-		statement.bind("quality", scheduledCardModel.getQuality());
 		statement.bind("scoreddate", scheduledCardModel.getScoredDate());
 		statement.execute();
 	}
@@ -59,7 +57,7 @@ public class AbstractScheduledCardDao {
 	}
 
 	public com.anfelisa.box.models.ScheduledCardModel selectByScheduledCardId(PersistenceHandle handle, String scheduledCardId) {
-		Optional<com.anfelisa.box.models.ScheduledCardModel> optional = handle.getHandle().createQuery("SELECT scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality, quality, scoreddate FROM \"scheduledcard\" WHERE scheduledcardid = :scheduledcardid")
+		Optional<com.anfelisa.box.models.ScheduledCardModel> optional = handle.getHandle().createQuery("SELECT scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality, scoreddate FROM \"scheduledcard\" WHERE scheduledcardid = :scheduledcardid")
 			.bind("scheduledcardid", scheduledCardId)
 			.map(new ScheduledCardMapper())
 			.findFirst();
@@ -67,7 +65,7 @@ public class AbstractScheduledCardDao {
 	}
 	
 	public com.anfelisa.box.models.ScheduledCardModel selectByPrimaryKey(PersistenceHandle handle, String scheduledCardId) {
-		Optional<com.anfelisa.box.models.ScheduledCardModel> optional = handle.getHandle().createQuery("SELECT scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality, quality, scoreddate FROM \"scheduledcard\" WHERE scheduledcardid = :scheduledcardid")
+		Optional<com.anfelisa.box.models.ScheduledCardModel> optional = handle.getHandle().createQuery("SELECT scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality, scoreddate FROM \"scheduledcard\" WHERE scheduledcardid = :scheduledcardid")
 			.bind("scheduledcardid", scheduledCardId)
 			.map(new ScheduledCardMapper())
 			.findFirst();
@@ -91,7 +89,7 @@ public class AbstractScheduledCardDao {
 	}
 
 	public List<com.anfelisa.box.models.ScheduledCardModel> selectAll(PersistenceHandle handle) {
-		return handle.getHandle().createQuery("SELECT scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality, quality, scoreddate FROM \"scheduledcard\"")
+		return handle.getHandle().createQuery("SELECT scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality, scoreddate FROM \"scheduledcard\"")
 			.map(new ScheduledCardMapper())
 			.list();
 	}

@@ -24,16 +24,17 @@ public class ScheduledCardDao extends AbstractScheduledCardDao {
 						+ "ct.categoryname, "
 						+ "c.rootcategoryid, "
 						+ "sc.count, "
-						+ "(select subscc.scoreddate from scheduledcard subscc where subscc.cardid = sc.cardid and scoreddate is not null order by scoreddate desc limit 1) as scoreddate "
+						+ "sc.scoreddate "
 						+ "FROM public.scheduledcard sc "
 						+ "inner join public.card c on c.cardid = sc.cardid "
 						+ "inner join public.category ct on c.categoryid = ct.categoryid "
 						+ "WHERE sc.boxid = :boxId "
-						+ "and quality is null "
 						+ "and sc.scheduleddate <= :endofday "
+						+ "and (sc.scoreddate is null OR sc.scoreddate < :today) "
 						+ "order by sc.scheduleddate, ct.categoryindex, c.cardindex limit 1")
 				.bind("boxId", boxId)
 				.bind("endofday", endOfDay)
+				.bind("today", today)
 				.map(new NextCardViewMapper()).findFirst();
 		return optional.isPresent() ? optional.get() : null;
 	}
@@ -42,7 +43,7 @@ public class ScheduledCardDao extends AbstractScheduledCardDao {
 		Optional<Integer> optional = handle.getHandle().createQuery("SELECT count(sc.scheduledcardid) FROM public.scheduledcard sc "
 				+ "inner join public.card c on c.cardid = sc.cardid "
 				+ "inner join public.category ct on c.categoryid = ct.categoryid "
-				+ "WHERE sc.boxid = :boxId and sc.scheduleddate >= :startoftoday and sc.scheduleddate < :endoftoday and quality is null")
+				+ "WHERE sc.boxid = :boxId and sc.scheduleddate >= :startoftoday and sc.scheduleddate < :endoftoday")
 				.bind("boxId", boxId).bind("startoftoday", startOfToday).bind("endoftoday", endOfToday)
 				.mapTo(Integer.class).findFirst();
 		return optional.isPresent() ? optional.get() : null;
@@ -50,7 +51,7 @@ public class ScheduledCardDao extends AbstractScheduledCardDao {
 
 	public void scheduleScheduledCard(PersistenceHandle handle, String scheduledCardId, LocalDateTime scheduleddDate) {
 		Update statement = handle.getHandle().createUpdate(
-				"UPDATE public.scheduledcard SET scheduleddate = :scheduleddate WHERE scheduledcardid = :scheduledcardid");
+				"UPDATE public.scheduledcard SET scheduleddate = :scheduleddate, scoreddate = null WHERE scheduledcardid = :scheduledcardid");
 		statement.bind("scheduleddate", scheduleddDate);
 		statement.bind("scheduledcardid", scheduledCardId);
 		statement.execute();
@@ -58,43 +59,39 @@ public class ScheduledCardDao extends AbstractScheduledCardDao {
 
 	public void score(PersistenceHandle handle, ScoreCardModel scoreCardData) {
 		Update statement = handle.getHandle().createUpdate(
-				"UPDATE public.scheduledcard SET quality = :quality, scoreddate = :scoreddate WHERE scheduledcardid = :scheduledcardid");
+				"UPDATE public.scheduledcard SET "
+				+ "lastquality = :quality, "
+				+ "scoreddate = :scoreddate, "
+				+ "ef = :ef, "
+				+ "interval = :interval, "
+				+ "n = :n, "
+				+ "count = :count, "
+				+ "scheduleddate = :scheduleddate "
+				+ "WHERE scheduledcardid = :scheduledcardid");
 		statement.bind("scheduledcardid", scoreCardData.getScheduledCardId());
 		statement.bind("quality", scoreCardData.getScoredCardQuality());
 		statement.bind("scoreddate", scoreCardData.getScoredCardScoredDate());
-		statement.execute();
-	}
-
-	public void scheduleNext(PersistenceHandle handle, ScoreCardModel scoreCardData) {
-		Update statement = handle.getHandle().createUpdate(
-				"INSERT INTO public.scheduledcard (scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality) VALUES (:scheduledcardid, :cardid, :boxid, :createddate, :ef, :interval, :n, :count, :scheduleddate, :lastquality)");
-		statement.bind("scheduledcardid", scoreCardData.getNextScheduledCardScheduledCardId());
-		statement.bind("cardid", scoreCardData.getCardId());
-		statement.bind("boxid", scoreCardData.getBoxId());
-		statement.bind("createddate", scoreCardData.getNextScheduledCardCreatedDate());
-		statement.bind("ef", scoreCardData.getNextScheduledCardEf());
-		statement.bind("interval", scoreCardData.getNextScheduledCardInterval());
-		statement.bind("n", scoreCardData.getNextScheduledCardN());
-		statement.bind("count", scoreCardData.getNextScheduledCardCount());
-		statement.bind("scheduleddate", scoreCardData.getNextScheduledCardScheduledDate());
-		statement.bind("lastquality", scoreCardData.getNextScheduledCardLastQuality());
+		statement.bind("ef", scoreCardData.getEf());
+		statement.bind("interval", scoreCardData.getInterval());
+		statement.bind("n", scoreCardData.getN());
+		statement.bind("count", scoreCardData.getCount());
+		statement.bind("scheduleddate", scoreCardData.getScheduledDate());
 		statement.execute();
 	}
 
 	public List<ScheduledCardModel> selectAllCardsOfBox(PersistenceHandle handle, String boxId) {
 		return handle.getHandle().createQuery(
-				"SELECT scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality, quality, scoreddate FROM public.scheduledcard "
-						+ "where boxid = :boxid")
+				"SELECT scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality, scoreddate FROM public.scheduledcard "
+						+ "where boxid = :boxid order by scheduleddate")
 				.bind("boxid", boxId).map(new ScheduledCardMapper()).list();
 	}
 
 	public void postponeScheduledCards(PersistenceHandle handle, PostponeCardsModel data, LocalDateTime today) {
 		Update statement = handle.getHandle()
-				.createUpdate("UPDATE public.scheduledcard SET scheduleddate = scheduleddate + "
-						+ "(select abs((select min(scheduleddate) from scheduledcard where boxid = :boxId and quality is null) :: date - :today :: date)) * INTERVAL '1 day' "
-						+ "WHERE boxid = :boxId and quality is null");
-		statement.bind("boxId", data.getBoxId());
-		statement.bind("today", today);
+				.createUpdate("UPDATE public.scheduledcard SET scheduleddate = :scheduleddate "
+						+ "WHERE scheduledcardid = :scheduledcardid");
+		statement.bind("scheduleddate", data.getScheduledDate());
+		statement.bind("scheduledcardid", data.getScheduledCardId());
 		statement.execute();
 	}
 
@@ -112,13 +109,12 @@ public class ScheduledCardDao extends AbstractScheduledCardDao {
 		statement.execute();
 	}
 
-	public ScheduledCardModel selectUnscoredByCardIdAndBoxId(PersistenceHandle handle, String cardId, String boxId) {
+	public ScheduledCardModel selectByCardIdAndBoxId(PersistenceHandle handle, String cardId, String boxId) {
 		Optional<ScheduledCardModel> optional = handle.getHandle().createQuery("SELECT "
-				+ "scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality, quality, scoreddate "
+				+ "scheduledcardid, cardid, boxid, createddate, ef, interval, n, count, scheduleddate, lastquality, scoreddate "
 				+ "FROM scheduledcard "
 				+ "WHERE cardid = :cardid "
-				+ "AND boxid = :boxid "
-				+ "AND quality is NULL")
+				+ "AND boxid = :boxid")
 			.bind("cardid", cardId)
 			.bind("boxid", boxId)
 			.map(new ScheduledCardMapper())

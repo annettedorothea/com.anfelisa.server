@@ -415,21 +415,7 @@ public abstract class AbstractSortCardsOutScenario extends BaseScenario {
 	private void card1WasSortedOut() throws Exception {
 		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
-		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
-			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
-			"\"cardId\" : \"c1-" + this.getTestId() + "\"," + 
-			"\"count\" : 0," + 
-			"\"createdDate\" : \"2020-04-18T10:30\"," + 
-			"\"ef\" : \"2.5F\"," + 
-			"\"interval\" : 1," + 
-			"\"lastQuality\" : null," + 
-			"\"n\" : 1," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : null," + 
-			"\"scoredDate\" : null} ",
-		com.anfelisa.box.models.ScheduledCardModel.class);
-		assertThat(actual, expected);
+		assertIsNull(actual);
 	
 		LOG.info("THEN: card1WasSortedOut passed");
 	}
@@ -445,7 +431,6 @@ public abstract class AbstractSortCardsOutScenario extends BaseScenario {
 			"\"interval\" : 1," + 
 			"\"lastQuality\" : null," + 
 			"\"n\" : 1," + 
-			"\"quality\" : null," + 
 			"\"scheduledCardId\" : \"c3-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
 			"\"scoredDate\" : null} ",
@@ -457,21 +442,7 @@ public abstract class AbstractSortCardsOutScenario extends BaseScenario {
 	private void card4WasSortedOut() throws Exception {
 		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
-		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
-			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
-			"\"cardId\" : \"c4-" + this.getTestId() + "\"," + 
-			"\"count\" : 0," + 
-			"\"createdDate\" : \"2020-04-18T10:30\"," + 
-			"\"ef\" : \"2.5F\"," + 
-			"\"interval\" : 1," + 
-			"\"lastQuality\" : null," + 
-			"\"n\" : 1," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : null," + 
-			"\"scoredDate\" : null} ",
-		com.anfelisa.box.models.ScheduledCardModel.class);
-		assertThat(actual, expected);
+		assertIsNull(actual);
 	
 		LOG.info("THEN: card4WasSortedOut passed");
 	}

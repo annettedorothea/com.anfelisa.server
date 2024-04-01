@@ -515,7 +515,7 @@ public abstract class AbstractDeleteReverseBoxScenario extends BaseScenario {
 		filterMap.put("boxId", "boxId-" + this.getTestId() + "");
 		int actual = daoProvider.getScheduledCardDao().filterAndCountBy(handle, filterMap);
 		
-		assertThat(actual, 4);
+		assertThat(actual, 3);
 	
 		LOG.info("THEN: allScheduledCardsOfOtherUserWereNotDeleted passed");
 	}

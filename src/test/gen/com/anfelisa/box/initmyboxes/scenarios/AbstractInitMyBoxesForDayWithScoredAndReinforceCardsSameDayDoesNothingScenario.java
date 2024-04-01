@@ -495,10 +495,11 @@ public abstract class AbstractInitMyBoxesForDayWithScoredAndReinforceCardsSameDa
 				HttpResponse<Object> response_0 = when_0();
 				then_0(response_0);
 				this.noChangeForCard1();
-				this.noChangeForReinforceCard1();
+				this.noChangeReinforce1();
+				this.noChangeForCard2();
+				this.noChangeReinforce2();
 				this.noChangeForCard3();
-				this.noChangeForReinforceCard3();
-				this.noChangeForCard4();
+				this.noChangeReinforce3();
 				
 		
 		} else {
@@ -510,27 +511,26 @@ public abstract class AbstractInitMyBoxesForDayWithScoredAndReinforceCardsSameDa
 	
 	
 	private void noChangeForCard1() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "score0-" + this.getTestId() + "");
+		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c1-" + this.getTestId() + "\"," + 
 			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:30\"," + 
+			"\"createdDate\" : \"2020-04-18T10:30\"," + 
 			"\"ef\" : \"1.7F\"," + 
 			"\"interval\" : 1," + 
 			"\"lastQuality\" : 0," + 
 			"\"n\" : 0," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"score0-" + this.getTestId() + "\"," + 
+			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-19T16:30\"," + 
-			"\"scoredDate\" : null} ",
+			"\"scoredDate\" : \"2020-04-18T16:30\"} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
 	
 		LOG.info("THEN: noChangeForCard1 passed");
 	}
-	private void noChangeForReinforceCard1() throws Exception {
+	private void noChangeReinforce1() throws Exception {
 		com.anfelisa.box.models.ReinforceCardModel actual = daoProvider.getReinforceCardDao().selectByReinforceCardId(handle, "score0-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ReinforceCardModel expected = objectMapper.readValue("{" +
@@ -541,30 +541,29 @@ public abstract class AbstractInitMyBoxesForDayWithScoredAndReinforceCardsSameDa
 		com.anfelisa.box.models.ReinforceCardModel.class);
 		assertThat(actual, expected);
 	
-		LOG.info("THEN: noChangeForReinforceCard1 passed");
+		LOG.info("THEN: noChangeReinforce1 passed");
 	}
-	private void noChangeForCard3() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "score1-" + this.getTestId() + "");
+	private void noChangeForCard2() throws Exception {
+		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c3-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c3-" + this.getTestId() + "\"," + 
 			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:35\"," + 
+			"\"createdDate\" : \"2020-04-18T10:30\"," + 
 			"\"ef\" : \"1.96F\"," + 
 			"\"interval\" : 1," + 
 			"\"lastQuality\" : 1," + 
 			"\"n\" : 0," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"score1-" + this.getTestId() + "\"," + 
+			"\"scheduledCardId\" : \"c3-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-19T16:35\"," + 
-			"\"scoredDate\" : null} ",
+			"\"scoredDate\" : \"2020-04-18T16:35\"} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
 	
-		LOG.info("THEN: noChangeForCard3 passed");
+		LOG.info("THEN: noChangeForCard2 passed");
 	}
-	private void noChangeForReinforceCard3() throws Exception {
+	private void noChangeReinforce2() throws Exception {
 		com.anfelisa.box.models.ReinforceCardModel actual = daoProvider.getReinforceCardDao().selectByReinforceCardId(handle, "score1-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ReinforceCardModel expected = objectMapper.readValue("{" +
@@ -575,28 +574,34 @@ public abstract class AbstractInitMyBoxesForDayWithScoredAndReinforceCardsSameDa
 		com.anfelisa.box.models.ReinforceCardModel.class);
 		assertThat(actual, expected);
 	
-		LOG.info("THEN: noChangeForReinforceCard3 passed");
+		LOG.info("THEN: noChangeReinforce2 passed");
 	}
-	private void noChangeForCard4() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "score5-" + this.getTestId() + "");
+	private void noChangeForCard3() throws Exception {
+		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c4-" + this.getTestId() + "\"," + 
 			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:55\"," + 
+			"\"createdDate\" : \"2020-04-18T10:30\"," + 
 			"\"ef\" : \"2.6F\"," + 
 			"\"interval\" : 6," + 
 			"\"lastQuality\" : 5," + 
 			"\"n\" : 2," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"score5-" + this.getTestId() + "\"," + 
+			"\"scheduledCardId\" : \"c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-24T16:55\"," + 
-			"\"scoredDate\" : null} ",
+			"\"scoredDate\" : \"2020-04-18T16:55\"} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
 	
-		LOG.info("THEN: noChangeForCard4 passed");
+		LOG.info("THEN: noChangeForCard3 passed");
+	}
+	private void noChangeReinforce3() throws Exception {
+		com.anfelisa.box.models.ReinforceCardModel actual = daoProvider.getReinforceCardDao().selectByReinforceCardId(handle, "score5-" + this.getTestId() + "");
+		
+		assertIsNull(actual);
+	
+		LOG.info("THEN: noChangeReinforce3 passed");
 	}
 		
 	@Override

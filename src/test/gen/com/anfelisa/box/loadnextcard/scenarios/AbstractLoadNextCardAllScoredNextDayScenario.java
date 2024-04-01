@@ -531,7 +531,7 @@ public abstract class AbstractLoadNextCardAllScoredNextDayScenario extends BaseS
 				"\"count\" : 1," + 
 				"\"given\" : \"given\"," + 
 				"\"rootCategoryId\" : \"boxId-" + this.getTestId() + "\"," + 
-				"\"scheduledCardId\" : \"score0-" + this.getTestId() + "\"," + 
+				"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 				"\"scheduledDate\" : \"2020-04-19T16:30\"," + 
 				"\"scoredDate\" : \"2020-04-18T16:30\"," + 
 				"\"wanted\" : \"wanted\"," + 

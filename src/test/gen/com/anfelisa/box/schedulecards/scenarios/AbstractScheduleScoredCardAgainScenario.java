@@ -342,43 +342,44 @@ public abstract class AbstractScheduleScoredCardAgainScenario extends BaseScenar
 			LOG.info("GIVEN: prerequisite for ScheduleCards not met");
 		}
 
-		if (prerequisite("ScoreCard0")) {
-			uuid = "score0-" + this.getTestId() + "";
-			this.callSquishyDataProviderPutSystemTime(uuid, LocalDateTime.parse("20200418 16:30", DateTimeFormatter.ofPattern("yyyyMMdd HH:mm")));
-			com.anfelisa.box.data.ScoreCardPayload payload_9 = objectMapper.readValue("{" +
-				"\"scoredCardQuality\" : 0," + 
-				"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"} ",
-					com.anfelisa.box.data.ScoreCardPayload.class);
-			com.anfelisa.box.models.ScoreCardModel model_9 = objectMapper.readValue("{" +
-				"\"scoredCardQuality\" : 0," + 
-				"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"} ", com.anfelisa.box.models.ScoreCardModel.class);
-			Data<com.anfelisa.box.models.ScoreCardModel> data_9 = new Data<com.anfelisa.box.models.ScoreCardModel>(uuid);
+		if (prerequisite("SortCardsOut")) {
+			uuid = this.randomUUID();
+			com.anfelisa.box.data.SortCardsOutPayload payload_9 = objectMapper.readValue("{" +
+				"\"cardIds\" : [ \"c1-" + this.getTestId() + "\"," + 
+				"\"c4-" + this.getTestId() + "\"]," + 
+				"\"boxId\" : \"boxId-" + this.getTestId() + "\"} ",
+					com.anfelisa.box.data.SortCardsOutPayload.class);
+			com.anfelisa.box.models.SortCardsOutModel model_9 = objectMapper.readValue("{" +
+				"\"cardIds\" : [ \"c1-" + this.getTestId() + "\"," + 
+				"\"c4-" + this.getTestId() + "\"]," + 
+				"\"boxId\" : \"boxId-" + this.getTestId() + "\"} ", com.anfelisa.box.models.SortCardsOutModel.class);
+			Data<com.anfelisa.box.models.SortCardsOutModel> data_9 = new Data<com.anfelisa.box.models.SortCardsOutModel>(uuid);
 			data_9.setModel(model_9);
-			HttpResponse<com.anfelisa.box.data.ScoreCardResponse> response_9 = 
+			HttpResponse<Object> response_9 = 
 			this.httpPost(
-				"/card/score", 
+				"/cards/sort-out", 
 			 	payload_9,
 				authorization("Annette-${testId}", "password"),
 				uuid,
-				com.anfelisa.box.data.ScoreCardResponse.class
+				null
 			);
 			
 			if (response_9.getStatusCode() >= 400) {
 				String statusMessage = response_9.getStatusMessage() != null ? response_9.getStatusMessage() : "";
-				String message = "GIVEN ScoreCard0 fails\n" + statusMessage;
-				LOG.error("GIVEN: ScoreCard0 fails due to {} in {} ms", message, response_9.getDuration());
+				String message = "GIVEN SortCardsOut fails\n" + statusMessage;
+				LOG.error("GIVEN: SortCardsOut fails due to {} in {} ms", message, response_9.getDuration());
 				assertFail(message);
 			}
-			LOG.info("GIVEN: ScoreCard0 success in {} ms", response_9.getDuration());
-			addToMetrics("ScoreCard", response_9.getDuration());
+			LOG.info("GIVEN: SortCardsOut success in {} ms", response_9.getDuration());
+			addToMetrics("SortCardsOut", response_9.getDuration());
 		} else {
-			LOG.info("GIVEN: prerequisite for ScoreCard0 not met");
+			LOG.info("GIVEN: prerequisite for SortCardsOut not met");
 		}
 
 	}
 	
 	private HttpResponse<Object> when_0() throws Exception {
-		String uuid = "again-" + this.getTestId() + "";
+		String uuid = "a-" + this.getTestId() + "";
 		this.callSquishyDataProviderPutSystemTime(uuid, LocalDateTime.parse("20200418 17:30", DateTimeFormatter.ofPattern("yyyyMMdd HH:mm")));
 		com.anfelisa.box.data.ScheduleCardsPayload payload_0 = objectMapper.readValue("{" +
 			"\"cardIds\" : [ \"c1-" + this.getTestId() + "\"]," + 
@@ -445,19 +446,18 @@ public abstract class AbstractScheduleScoredCardAgainScenario extends BaseScenar
 	
 	
 	private void scoredCardWasScheduledForToday() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "score0-" + this.getTestId() + "");
+		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c1-" + this.getTestId() + "-a-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c1-" + this.getTestId() + "\"," + 
-			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:30\"," + 
-			"\"ef\" : \"1.7F\"," + 
+			"\"count\" : 0," + 
+			"\"createdDate\" : \"2020-04-18T17:30\"," + 
+			"\"ef\" : \"2.5F\"," + 
 			"\"interval\" : 1," + 
-			"\"lastQuality\" : 0," + 
-			"\"n\" : 0," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"score0-" + this.getTestId() + "\"," + 
+			"\"lastQuality\" : null," + 
+			"\"n\" : 1," + 
+			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-a-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-18T17:30\"," + 
 			"\"scoredDate\" : null} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);

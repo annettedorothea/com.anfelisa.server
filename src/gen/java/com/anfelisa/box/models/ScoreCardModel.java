@@ -20,21 +20,17 @@ public class ScoreCardModel extends AbstractModel {
 
 	private String cardId;
 
-	private String nextScheduledCardScheduledCardId;
+	private Float ef;
 
-	private java.time.LocalDateTime nextScheduledCardCreatedDate;
+	private Integer interval;
 
-	private Float nextScheduledCardEf;
+	private Integer n;
 
-	private Integer nextScheduledCardInterval;
+	private Integer count;
 
-	private Integer nextScheduledCardN;
+	private java.time.LocalDateTime scheduledDate;
 
-	private Integer nextScheduledCardCount;
-
-	private java.time.LocalDateTime nextScheduledCardScheduledDate;
-
-	private Integer nextScheduledCardLastQuality;
+	private Integer quality;
 
 	private String scheduledCardId;
 
@@ -64,14 +60,12 @@ public class ScoreCardModel extends AbstractModel {
 
 	public ScoreCardModel(
 		@JsonProperty("cardId") String cardId,
-		@JsonProperty("nextScheduledCardScheduledCardId") String nextScheduledCardScheduledCardId,
-		@JsonProperty("nextScheduledCardCreatedDate") java.time.LocalDateTime nextScheduledCardCreatedDate,
-		@JsonProperty("nextScheduledCardEf") Float nextScheduledCardEf,
-		@JsonProperty("nextScheduledCardInterval") Integer nextScheduledCardInterval,
-		@JsonProperty("nextScheduledCardN") Integer nextScheduledCardN,
-		@JsonProperty("nextScheduledCardCount") Integer nextScheduledCardCount,
-		@JsonProperty("nextScheduledCardScheduledDate") java.time.LocalDateTime nextScheduledCardScheduledDate,
-		@JsonProperty("nextScheduledCardLastQuality") Integer nextScheduledCardLastQuality,
+		@JsonProperty("ef") Float ef,
+		@JsonProperty("interval") Integer interval,
+		@JsonProperty("n") Integer n,
+		@JsonProperty("count") Integer count,
+		@JsonProperty("scheduledDate") java.time.LocalDateTime scheduledDate,
+		@JsonProperty("quality") Integer quality,
 		@JsonProperty("scheduledCardId") String scheduledCardId,
 		@JsonProperty("scoredCardQuality") Integer scoredCardQuality,
 		@JsonProperty("scoredCardScoredDate") java.time.LocalDateTime scoredCardScoredDate,
@@ -84,14 +78,12 @@ public class ScoreCardModel extends AbstractModel {
 		@JsonProperty("maxCardsPerDay") Integer maxCardsPerDay
 	) {
 		this.cardId = cardId;
-		this.nextScheduledCardScheduledCardId = nextScheduledCardScheduledCardId;
-		this.nextScheduledCardCreatedDate = nextScheduledCardCreatedDate;
-		this.nextScheduledCardEf = nextScheduledCardEf;
-		this.nextScheduledCardInterval = nextScheduledCardInterval;
-		this.nextScheduledCardN = nextScheduledCardN;
-		this.nextScheduledCardCount = nextScheduledCardCount;
-		this.nextScheduledCardScheduledDate = nextScheduledCardScheduledDate;
-		this.nextScheduledCardLastQuality = nextScheduledCardLastQuality;
+		this.ef = ef;
+		this.interval = interval;
+		this.n = n;
+		this.count = count;
+		this.scheduledDate = scheduledDate;
+		this.quality = quality;
 		this.scheduledCardId = scheduledCardId;
 		this.scoredCardQuality = scoredCardQuality;
 		this.scoredCardScoredDate = scoredCardScoredDate;
@@ -118,115 +110,85 @@ public class ScoreCardModel extends AbstractModel {
 	}
 	
 	@JsonProperty
-	public String getNextScheduledCardScheduledCardId() {
-		return this.nextScheduledCardScheduledCardId;
+	public Float getEf() {
+		return this.ef;
 	}
 	
 	@JsonProperty
-	public void setNextScheduledCardScheduledCardId(String nextScheduledCardScheduledCardId) {
+	public void setEf(Float ef) {
 		if (this.frozen) {
-			throw new RuntimeException("nextScheduledCardScheduledCardId is frozen");
+			throw new RuntimeException("ef is frozen");
 		}
-		this.nextScheduledCardScheduledCardId = nextScheduledCardScheduledCardId;
+		this.ef = ef;
+	}
+	
+	@JsonProperty
+	public Integer getInterval() {
+		return this.interval;
+	}
+	
+	@JsonProperty
+	public void setInterval(Integer interval) {
+		if (this.frozen) {
+			throw new RuntimeException("interval is frozen");
+		}
+		this.interval = interval;
+	}
+	
+	@JsonProperty
+	public Integer getN() {
+		return this.n;
+	}
+	
+	@JsonProperty
+	public void setN(Integer n) {
+		if (this.frozen) {
+			throw new RuntimeException("n is frozen");
+		}
+		this.n = n;
+	}
+	
+	@JsonProperty
+	public Integer getCount() {
+		return this.count;
+	}
+	
+	@JsonProperty
+	public void setCount(Integer count) {
+		if (this.frozen) {
+			throw new RuntimeException("count is frozen");
+		}
+		this.count = count;
 	}
 	
 	@JsonProperty
 	@JsonSerialize(converter = DateTimeToStringConverter.class)
 	@JsonDeserialize(converter = StringToDateTimeConverter.class)
-	public java.time.LocalDateTime getNextScheduledCardCreatedDate() {
-		return this.nextScheduledCardCreatedDate;
+	public java.time.LocalDateTime getScheduledDate() {
+		return this.scheduledDate;
 	}
 	
 	@JsonProperty
 	@JsonSerialize(converter = DateTimeToStringConverter.class)
 	@JsonDeserialize(converter = StringToDateTimeConverter.class)
-	public void setNextScheduledCardCreatedDate(java.time.LocalDateTime nextScheduledCardCreatedDate) {
+	public void setScheduledDate(java.time.LocalDateTime scheduledDate) {
 		if (this.frozen) {
-			throw new RuntimeException("nextScheduledCardCreatedDate is frozen");
+			throw new RuntimeException("scheduledDate is frozen");
 		}
-		this.nextScheduledCardCreatedDate = nextScheduledCardCreatedDate;
+		this.scheduledDate = scheduledDate;
 	}
 	
 	@JsonProperty
-	public Float getNextScheduledCardEf() {
-		return this.nextScheduledCardEf;
+	public Integer getQuality() {
+		return this.quality;
 	}
 	
 	@JsonProperty
-	public void setNextScheduledCardEf(Float nextScheduledCardEf) {
+	public void setQuality(Integer quality) {
 		if (this.frozen) {
-			throw new RuntimeException("nextScheduledCardEf is frozen");
+			throw new RuntimeException("quality is frozen");
 		}
-		this.nextScheduledCardEf = nextScheduledCardEf;
-	}
-	
-	@JsonProperty
-	public Integer getNextScheduledCardInterval() {
-		return this.nextScheduledCardInterval;
-	}
-	
-	@JsonProperty
-	public void setNextScheduledCardInterval(Integer nextScheduledCardInterval) {
-		if (this.frozen) {
-			throw new RuntimeException("nextScheduledCardInterval is frozen");
-		}
-		this.nextScheduledCardInterval = nextScheduledCardInterval;
-	}
-	
-	@JsonProperty
-	public Integer getNextScheduledCardN() {
-		return this.nextScheduledCardN;
-	}
-	
-	@JsonProperty
-	public void setNextScheduledCardN(Integer nextScheduledCardN) {
-		if (this.frozen) {
-			throw new RuntimeException("nextScheduledCardN is frozen");
-		}
-		this.nextScheduledCardN = nextScheduledCardN;
-	}
-	
-	@JsonProperty
-	public Integer getNextScheduledCardCount() {
-		return this.nextScheduledCardCount;
-	}
-	
-	@JsonProperty
-	public void setNextScheduledCardCount(Integer nextScheduledCardCount) {
-		if (this.frozen) {
-			throw new RuntimeException("nextScheduledCardCount is frozen");
-		}
-		this.nextScheduledCardCount = nextScheduledCardCount;
-	}
-	
-	@JsonProperty
-	@JsonSerialize(converter = DateTimeToStringConverter.class)
-	@JsonDeserialize(converter = StringToDateTimeConverter.class)
-	public java.time.LocalDateTime getNextScheduledCardScheduledDate() {
-		return this.nextScheduledCardScheduledDate;
-	}
-	
-	@JsonProperty
-	@JsonSerialize(converter = DateTimeToStringConverter.class)
-	@JsonDeserialize(converter = StringToDateTimeConverter.class)
-	public void setNextScheduledCardScheduledDate(java.time.LocalDateTime nextScheduledCardScheduledDate) {
-		if (this.frozen) {
-			throw new RuntimeException("nextScheduledCardScheduledDate is frozen");
-		}
-		this.nextScheduledCardScheduledDate = nextScheduledCardScheduledDate;
-	}
-	
-	@JsonProperty
-	public Integer getNextScheduledCardLastQuality() {
-		return this.nextScheduledCardLastQuality;
-	}
-	
-	@JsonProperty
-	public void setNextScheduledCardLastQuality(Integer nextScheduledCardLastQuality) {
-		if (this.frozen) {
-			throw new RuntimeException("nextScheduledCardLastQuality is frozen");
-		}
-		this.nextScheduledCardLastQuality = nextScheduledCardLastQuality;
+		this.quality = quality;
 	}
 	
 	@JsonProperty
@@ -378,14 +340,12 @@ public class ScoreCardModel extends AbstractModel {
 		java.util.Random random = new java.util.Random();
 		ScoreCardModel testData = new ScoreCardModel();
 		testData.setCardId(randomString(random));
-		testData.setNextScheduledCardScheduledCardId(randomString(random));
-		testData.setNextScheduledCardCreatedDate(random.nextBoolean() ? java.time.LocalDateTime.now().plusMinutes(random.nextInt(60)) : java.time.LocalDateTime.now().minusMinutes(random.nextInt(60)) );
-		testData.setNextScheduledCardEf(random.nextFloat());
-		testData.setNextScheduledCardInterval(random.nextInt(50));
-		testData.setNextScheduledCardN(random.nextInt(50));
-		testData.setNextScheduledCardCount(random.nextInt(50));
-		testData.setNextScheduledCardScheduledDate(random.nextBoolean() ? java.time.LocalDateTime.now().plusMinutes(random.nextInt(60)) : java.time.LocalDateTime.now().minusMinutes(random.nextInt(60)) );
-		testData.setNextScheduledCardLastQuality(random.nextInt(50));
+		testData.setEf(random.nextFloat());
+		testData.setInterval(random.nextInt(50));
+		testData.setN(random.nextInt(50));
+		testData.setCount(random.nextInt(50));
+		testData.setScheduledDate(random.nextBoolean() ? java.time.LocalDateTime.now().plusMinutes(random.nextInt(60)) : java.time.LocalDateTime.now().minusMinutes(random.nextInt(60)) );
+		testData.setQuality(random.nextInt(50));
 		testData.setScheduledCardId(randomString(random));
 		testData.setScoredCardQuality(random.nextInt(50));
 		testData.setScoredCardScoredDate(random.nextBoolean() ? java.time.LocalDateTime.now().plusMinutes(random.nextInt(60)) : java.time.LocalDateTime.now().minusMinutes(random.nextInt(60)) );

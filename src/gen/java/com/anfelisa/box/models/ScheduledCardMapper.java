@@ -28,7 +28,6 @@ public class ScheduledCardMapper extends AbstractMapper<ScheduledCardModel> {
 			this.mapToInteger(r, "count"),
 			this.mapToDateTime(r, "scheduledDate"),
 			this.mapToInteger(r, "lastQuality"),
-			this.mapToInteger(r, "quality"),
 			this.mapToDateTime(r, "scoredDate")
 		);
 	}

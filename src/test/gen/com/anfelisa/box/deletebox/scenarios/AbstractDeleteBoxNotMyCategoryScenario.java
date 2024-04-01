@@ -548,7 +548,7 @@ public abstract class AbstractDeleteBoxNotMyCategoryScenario extends BaseScenari
 		filterMap.put("boxId", "boxId-" + this.getTestId() + "");
 		int actual = daoProvider.getScheduledCardDao().filterAndCountBy(handle, filterMap);
 		
-		assertThat(actual, 4);
+		assertThat(actual, 3);
 	
 		LOG.info("THEN: allScheduledCardsOfOtherUserWereNotDeleted passed");
 	}

@@ -16,21 +16,7 @@ scenarios
 				authorization "Annette-${testId}" : "password"
 		THEN 200
 		persistence
-			card1WasSortedOut ScheduledCard selectBy (scheduledCardId: "c1-${testId}-sc1-${testId}") shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c1-${testId}",
-				count: 0,
-				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				ef: "2.5F",
-				interval: 1,
-				lastQuality: null,
-				n: 1,
-				quality: null,
-				scheduledCardId: "c1-${testId}-sc1-${testId}",
-				scheduledDate: null,
-				scoredDate: null
-			}
+			card1WasSortedOut ScheduledCard selectBy (scheduledCardId: "c1-${testId}-sc1-${testId}") shouldBe null
 			card3WasNotSortedOut ScheduledCard selectBy (scheduledCardId: "c3-${testId}-sc1-${testId}") shouldBe 
 			{
 				boxId: "boxId-${testId}",
@@ -41,26 +27,11 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
 			}
-			card4WasSortedOut ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c4-${testId}",
-				count: 0,
-				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				ef: "2.5F",
-				interval: 1,
-				lastQuality: null,
-				n: 1,
-				quality: null,
-				scheduledCardId: "c4-${testId}-sc1-${testId}",
-				scheduledDate: null,
-				scoredDate: null
-			}
+			card4WasSortedOut ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe null
 
 	SortCardsOutTwice
 		GIVEN
@@ -74,51 +45,9 @@ scenarios
 				authorization "Annette-${testId}" : "password"
 		THEN 200
 		persistence
-			card1WasSortedOut ScheduledCard selectBy (scheduledCardId: "c1-${testId}-sc1-${testId}") shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c1-${testId}",
-				count: 0,
-				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				ef: "2.5F",
-				interval: 1,
-				lastQuality: null,
-				n: 1,
-				quality: null,
-				scheduledCardId: "c1-${testId}-sc1-${testId}",
-				scheduledDate: null,
-				scoredDate: null
-			}
-			card3WasNotSortedOut ScheduledCard selectBy (scheduledCardId: "c3-${testId}-sc1-${testId}") shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c3-${testId}",
-				count: 0,
-				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				ef: "2.5F",
-				interval: 1,
-				lastQuality: null,
-				n: 1,
-				quality: null,
-				scheduledCardId: "c3-${testId}-sc1-${testId}",
-				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				scoredDate: null
-			}
-			card4WasSortedOut ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c4-${testId}",
-				count: 0,
-				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				ef: "2.5F",
-				interval: 1,
-				lastQuality: null,
-				n: 1,
-				quality: null,
-				scheduledCardId: "c4-${testId}-sc1-${testId}",
-				scheduledDate: null,
-				scoredDate: null
-			}
+			card1WasSortedOut ScheduledCard selectBy (scheduledCardId: "c1-${testId}-sc1-${testId}") shouldBe null
+			card3WasNotSortedOut ScheduledCard selectBy (scheduledCardId: "c3-${testId}-sc1-${testId}") shouldBe notNull
+			card4WasSortedOut ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe null
 
 	SortCardsOutCardDoesNotExist
 		GIVEN
@@ -142,7 +71,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -157,7 +85,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -172,7 +99,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -200,7 +126,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -215,7 +140,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -230,7 +154,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -257,89 +180,11 @@ scenarios
 				authorization "Annette-${testId}" : "password"
 		THEN 200
 		persistence
-			scoredCard1WasNotTouched ScheduledCard selectBy (scheduledCardId: "c1-${testId}-sc1-${testId}") shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c1-${testId}",
-				count: 0,
-				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				ef: "2.5F",
-				interval: 1,
-				lastQuality: null,
-				n: 1,
-				quality: 0,
-				scheduledCardId: "c1-${testId}-sc1-${testId}",
-				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				scoredDate: "20200418 16:30" "yyyyMMdd HH:mm"
-			}
-			newScheduledCard1WasSortedOut ScheduledCard selectBy ( scheduledCardId: "score0-${testId}" ) shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c1-${testId}",
-				count: 1,
-				createdDate: "20200418 16:30" "yyyyMMdd HH:mm",
-				ef: "1.7F",
-				interval: 1,
-				lastQuality: 0,
-				n: 0,
-				quality: null,
-				scheduledCardId: "score0-${testId}",
-				scheduledDate: null,
-				scoredDate: null
-			}
+			scoredCard1WasSortedOut ScheduledCard selectBy (scheduledCardId: "c1-${testId}-sc1-${testId}") shouldBe null
 			reinforceCard1WasDeleted ReinforceCard selectBy ( reinforceCardId: "score0-${testId}" ) shouldBe null
-			scoredCard3Remains ScheduledCard selectBy (scheduledCardId: "c3-${testId}-sc1-${testId}") shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c3-${testId}",
-				count: 0,
-				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				ef: "2.5F",
-				interval: 1,
-				lastQuality: null,
-				n: 1,
-				quality: 1,
-				scheduledCardId: "c3-${testId}-sc1-${testId}",
-				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				scoredDate: "20200418 16:35" "yyyyMMdd HH:mm"
-			}
-			newScheuledCard3Remains ScheduledCard selectBy ( scheduledCardId: "score1-${testId}" ) shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c3-${testId}",
-				count: 1,
-				createdDate: "20200418 16:35" "yyyyMMdd HH:mm",
-				ef: "1.96F",
-				interval: 1,
-				lastQuality: 1,
-				n: 0,
-				quality: null,
-				scheduledCardId: "score1-${testId}",
-				scheduledDate: "20200419 16:35" "yyyyMMdd HH:mm",
-				scoredDate: null
-			}
-			reinforceCard3Remains ReinforceCard selectBy ( reinforceCardId: "score1-${testId}" ) shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				changeDate: "20200418 16:35" "yyyyMMdd HH:mm",
-				reinforceCardId: "score1-${testId}",
-				scheduledCardId: "c3-${testId}-sc1-${testId}"
-			}
-			card4WasSortedOut ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c4-${testId}",
-				count: 0,
-				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				ef: "2.5F",
-				interval: 1,
-				lastQuality: null,
-				n: 1,
-				quality: null,
-				scheduledCardId: "c4-${testId}-sc1-${testId}",
-				scheduledDate: null,
-				scoredDate: null
-			}
+			scoredCard3Remains ScheduledCard selectBy (scheduledCardId: "c3-${testId}-sc1-${testId}") shouldBe notNull
+			reinforceCard3Remains ReinforceCard selectBy ( reinforceCardId: "score1-${testId}" ) shouldBe notNull
+			card4WasSortedOut ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe null
 
 	SortCardsOutUnauthorized
 		GIVEN
@@ -362,7 +207,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -377,7 +221,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -392,7 +235,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -411,50 +253,8 @@ scenarios
 				authorization "Admin" : "admin-password"
 		THEN 401
 		persistence
-			card1WasNotSortedOut ScheduledCard selectBy (scheduledCardId: "c1-${testId}-sc1-${testId}") shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c1-${testId}",
-				count: 0,
-				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				ef: "2.5F",
-				interval: 1,
-				lastQuality: null,
-				n: 1,
-				quality: null,
-				scheduledCardId: "c1-${testId}-sc1-${testId}",
-				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				scoredDate: null
-			}
-			card3WasNotSortedOut ScheduledCard selectBy (scheduledCardId: "c3-${testId}-sc1-${testId}") shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c3-${testId}",
-				count: 0,
-				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				ef: "2.5F",
-				interval: 1,
-				lastQuality: null,
-				n: 1,
-				quality: null,
-				scheduledCardId: "c3-${testId}-sc1-${testId}",
-				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				scoredDate: null
-			}
-			card4WasNotSortedOut ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c4-${testId}",
-				count: 0,
-				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				ef: "2.5F",
-				interval: 1,
-				lastQuality: null,
-				n: 1,
-				quality: null,
-				scheduledCardId: "c4-${testId}-sc1-${testId}",
-				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
-				scoredDate: null
-			}
+			card1WasNotSortedOut ScheduledCard selectBy (scheduledCardId: "c1-${testId}-sc1-${testId}") shouldBe notNull
+			card3WasNotSortedOut ScheduledCard selectBy (scheduledCardId: "c3-${testId}-sc1-${testId}") shouldBe notNull
+			card4WasNotSortedOut ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe notNull
 
 

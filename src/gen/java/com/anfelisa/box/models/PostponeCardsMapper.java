@@ -18,7 +18,8 @@ public class PostponeCardsMapper extends AbstractMapper<PostponeCardsModel> {
 	
 	public PostponeCardsModel map(ResultSet r, StatementContext ctx) throws SQLException {
 		return new PostponeCardsModel(
-			this.mapToString(r, "boxId")
+			this.mapToString(r, "scheduledCardId"),
+			this.mapToDateTime(r, "scheduledDate")
 		);
 	}
 }

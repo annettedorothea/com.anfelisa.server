@@ -475,7 +475,7 @@ public abstract class AbstractScoreMaxIntervalScenario extends BaseScenario {
 			
 				HttpResponse<com.anfelisa.box.data.ScoreCardResponse> response_1 = when_1();
 				com.anfelisa.box.data.ScoreCardResponse actualResponse_1 = then_1(response_1);
-				this.newScheduledCardWasCreated();
+				this.scheduledCardWasUpdated();
 				
 		
 		} else {
@@ -487,26 +487,25 @@ public abstract class AbstractScoreMaxIntervalScenario extends BaseScenario {
 	
 	
 	
-	private void newScheduledCardWasCreated() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "maxInterval-" + this.getTestId() + "");
+	private void scheduledCardWasUpdated() throws Exception {
+		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c1-" + this.getTestId() + "\"," + 
 			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:30\"," + 
+			"\"createdDate\" : \"2020-04-18T10:30\"," + 
 			"\"ef\" : \"2.6F\"," + 
-			"\"interval\" : 1," + 
+			"\"interval\" : 6," + 
 			"\"lastQuality\" : 5," + 
 			"\"n\" : 2," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"maxInterval-" + this.getTestId() + "\"," + 
+			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-19T16:30\"," + 
-			"\"scoredDate\" : null} ",
+			"\"scoredDate\" : \"2020-04-18T16:30\"} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
 	
-		LOG.info("THEN: newScheduledCardWasCreated passed");
+		LOG.info("THEN: scheduledCardWasUpdated passed");
 	}
 		
 	@Override

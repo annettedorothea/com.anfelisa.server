@@ -22,10 +22,6 @@ public class ScheduledCardView implements IScheduledCardView {
 		daoProvider.getScheduledCardDao().score(handle, data.getModel());
 	}
 
-	public void scheduleNext(Data<ScoreCardModel> data, PersistenceHandle handle) {
-		daoProvider.getScheduledCardDao().scheduleNext(handle, data.getModel());
-	}
-
 	@Override
 	public void postponeCards(Data<InitMyBoxesDataModel> data, PersistenceHandle handle) {
 		for (PostponeCardsModel postponeCards : data.getModel().getPostponeCards()) {

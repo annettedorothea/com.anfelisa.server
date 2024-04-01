@@ -105,7 +105,7 @@ scenarios
 			accessToCategoryOfOtherUserWasNotDeleted UserAccessToCategory selectByPrimaryKey( categoryId: "adminBox-${testId}", userId: "uuid-admin") shouldBe notNull
 			categoriesOfOtherUserWereNotDeleted Category filterAndCountBy (rootCategoryId: "adminBox-${testId}") shouldBe 2
 			cardsOfOtherUserWereNotDeleted Card filterAndCountBy (rootCategoryId:  "adminBox-${testId}") shouldBe 1
-			scheduledCardsOfOtherUserWereNotDeleted ScheduledCard filterAndCountBy (boxId: "adminBox-${testId}") shouldBe 2
+			scheduledCardsOfOtherUserWereNotDeleted ScheduledCard filterAndCountBy (boxId: "adminBox-${testId}") shouldBe 1
 			reinforceCardsOfOtherUserWereNotDeleted ReinforceCard filterAndCountBy (boxId: "adminBox-${testId}") shouldBe 1
 
 	DeleteDoesNotDeleteUserWhenBoxIsShared
@@ -124,7 +124,7 @@ scenarios
 			accessToCategoryWasNotDeleted UserAccessToCategory selectByPrimaryKey( categoryId: "boxId-${testId}", userId: "uuid-${testId}") shouldBe notNull
 			noCategoriesWereDeleted Category filterAndCountBy (rootCategoryId: "boxId-${testId}") shouldBe 2
 			noCardsWereDeleted Card filterAndCountBy (rootCategoryId:  "boxId-${testId}") shouldBe 5
-			noScheduledCardsWereDeleted ScheduledCard filterAndCountBy (boxId: "boxId-${testId}") shouldBe 4
+			noScheduledCardsWereDeleted ScheduledCard filterAndCountBy (boxId: "boxId-${testId}") shouldBe 3
 			noReinforceCardsWereDeleted ReinforceCard filterAndCountBy (boxId: "boxId-${testId}") shouldBe 1
 
 

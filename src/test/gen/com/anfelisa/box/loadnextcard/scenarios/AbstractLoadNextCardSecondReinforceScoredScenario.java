@@ -513,7 +513,7 @@ public abstract class AbstractLoadNextCardSecondReinforceScoredScenario extends 
 		String uuid = this.randomUUID();
 		com.anfelisa.box.models.NextCardModel model_0 = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
-			"\"todayAtMidnightInUTC\" : \"2020-04-18T02:00\"} ", com.anfelisa.box.models.NextCardModel.class);
+			"\"todayAtMidnightInUTC\" : \"2020-04-19T02:00\"} ", com.anfelisa.box.models.NextCardModel.class);
 		Data<com.anfelisa.box.models.NextCardModel> data_0 = new Data<com.anfelisa.box.models.NextCardModel>(uuid);
 		data_0.setModel(model_0);
 		HttpResponse<com.anfelisa.box.data.LoadNextCardResponse> response = 
@@ -558,18 +558,18 @@ public abstract class AbstractLoadNextCardSecondReinforceScoredScenario extends 
 			}
 	
 			com.anfelisa.box.models.NextCardModel expectedData = objectMapper.readValue("{" +
-				"\"allTodaysCards\" : 3," + 
-				"\"openTodaysCards\" : 1," + 
+				"\"allTodaysCards\" : 2," + 
+				"\"openTodaysCards\" : 3," + 
 				"\"reverse\" : false," + 
 				"\"boxName\" : \"cat\"," + 
 				"\"nextCard\" : { \"cardId\" : \"c1-" + this.getTestId() + "\"," + 
 				"\"categoryId\" : \"cat1-" + this.getTestId() + "\"," + 
-				"\"count\" : 0," + 
+				"\"count\" : 1," + 
 				"\"given\" : \"given\"," + 
 				"\"lastQuality\" : 0," + 
-				"\"reinforceCardId\" : \"score0-" + this.getTestId() + "\"," + 
+				"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 				"\"rootCategoryId\" : \"boxId-" + this.getTestId() + "\"," + 
-				"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
+				"\"scheduledDate\" : \"2020-04-19T16:30\"," + 
 				"\"scoredDate\" : \"2020-04-18T16:30\"," + 
 				"\"wanted\" : \"wanted\"," + 
 				"\"categoryName\" : \"level 1 #1\"}} ", com.anfelisa.box.models.NextCardModel.class);

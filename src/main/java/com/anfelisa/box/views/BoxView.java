@@ -51,7 +51,7 @@ public class BoxView implements IBoxView {
 	@Override
 	public void sortCardsOut(Data<SortCardsOutModel> data, PersistenceHandle handle) {
 		for (String scheduledCardId : data.getModel().getSortedOutScheduledCardIds()) {
-			daoProvider.getScheduledCardDao().sortOutCard(handle, scheduledCardId);
+			daoProvider.getScheduledCardDao().deleteByScheduledCardId(handle, scheduledCardId);
 		}
 	}
 

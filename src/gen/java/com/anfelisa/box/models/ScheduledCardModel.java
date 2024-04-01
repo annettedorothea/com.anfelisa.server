@@ -38,8 +38,6 @@ public class ScheduledCardModel extends AbstractModel {
 
 	private Integer lastQuality;
 
-	private Integer quality;
-
 	private java.time.LocalDateTime scoredDate;
 
 	
@@ -59,7 +57,6 @@ public class ScheduledCardModel extends AbstractModel {
 		@JsonProperty("count") Integer count,
 		@JsonProperty("scheduledDate") java.time.LocalDateTime scheduledDate,
 		@JsonProperty("lastQuality") Integer lastQuality,
-		@JsonProperty("quality") Integer quality,
 		@JsonProperty("scoredDate") java.time.LocalDateTime scoredDate
 	) {
 		this.scheduledCardId = scheduledCardId;
@@ -72,7 +69,6 @@ public class ScheduledCardModel extends AbstractModel {
 		this.count = count;
 		this.scheduledDate = scheduledDate;
 		this.lastQuality = lastQuality;
-		this.quality = quality;
 		this.scoredDate = scoredDate;
 	}
 
@@ -215,19 +211,6 @@ public class ScheduledCardModel extends AbstractModel {
 	}
 	
 	@JsonProperty
-	public Integer getQuality() {
-		return this.quality;
-	}
-	
-	@JsonProperty
-	public void setQuality(Integer quality) {
-		if (this.frozen) {
-			throw new RuntimeException("quality is frozen");
-		}
-		this.quality = quality;
-	}
-	
-	@JsonProperty
 	@JsonSerialize(converter = DateTimeToStringConverter.class)
 	@JsonDeserialize(converter = StringToDateTimeConverter.class)
 	public java.time.LocalDateTime getScoredDate() {
@@ -264,7 +247,6 @@ public class ScheduledCardModel extends AbstractModel {
 		testData.setCount(random.nextInt(50));
 		testData.setScheduledDate(random.nextBoolean() ? java.time.LocalDateTime.now().plusMinutes(random.nextInt(60)) : java.time.LocalDateTime.now().minusMinutes(random.nextInt(60)) );
 		testData.setLastQuality(random.nextInt(50));
-		testData.setQuality(random.nextInt(50));
 		testData.setScoredDate(random.nextBoolean() ? java.time.LocalDateTime.now().plusMinutes(random.nextInt(60)) : java.time.LocalDateTime.now().minusMinutes(random.nextInt(60)) );
 		return testData;
 	}

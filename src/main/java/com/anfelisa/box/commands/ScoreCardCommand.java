@@ -30,7 +30,7 @@ public class ScoreCardCommand extends AbstractScoreCardCommand {
 	}
 
 	@Override
-	protected Data<ScoreCardModel>  executeCommand(Data<ScoreCardModel> data, PersistenceHandle readonlyHandle) {
+	protected Data<ScoreCardModel> executeCommand(Data<ScoreCardModel> data, PersistenceHandle readonlyHandle) {
 		ScheduledCardModel scheduledCard = this.daoProvider.getScheduledCardDao().selectByScheduledCardId(
 				readonlyHandle,
 				data.getModel().getScheduledCardId());
@@ -41,77 +41,70 @@ public class ScoreCardCommand extends AbstractScoreCardCommand {
 		if (!data.getModel().getUserId().equals(box.getUserId())) {
 			throwSecurityException();
 		}
-		
-		if (scheduledCard.getQuality() == null) {
-			Float ef = scheduledCard.getEf();
-			Integer interval = scheduledCard.getInterval();
-			Integer count = scheduledCard.getCount() + 1;
-			Integer n = scheduledCard.getN();
-			Integer quality = data.getModel().getScoredCardQuality();
 
-			if (quality >= 3) {
-				if (n == 0) {
-					interval = 1;
-				} else if (n == 1) {
-					interval = 6;
-				} else {
-					interval = Math.round(interval * ef);
-				}
-				n++;
-			} else {
-				n = 0;
+		Float ef = scheduledCard.getEf();
+		Integer interval = scheduledCard.getInterval();
+		Integer count = scheduledCard.getCount() + 1;
+		Integer n = scheduledCard.getN();
+		Integer quality = data.getModel().getScoredCardQuality();
+
+		if (quality >= 3) {
+			if (n == 0) {
 				interval = 1;
+			} else if (n == 1) {
+				interval = 6;
+			} else {
+				interval = Math.round(interval * ef);
 			}
-			Integer calculatedInterval = interval;
-
-			Float qFactor = (float) (5 - quality);
-			ef = (ef + (0.1F - qFactor * (0.08F + qFactor * 0.02F)));
-			if (ef < 1.3) {
-				ef = 1.3F;
-			}
-
-			if (box.getMaxInterval() != null && interval > box.getMaxInterval()) {
-				interval = box.getMaxInterval();
-			}
-			LocalDateTime newTime = data.getSystemTime().plusDays(interval);
-			if (box.getMaxCardsPerDay() != null) {
-				Integer cardCount = daoProvider.getScheduledCardDao().selectCardCountOfDay(readonlyHandle, box.getBoxId(),
-						stripTime(newTime), stripTime(newTime.plusDays(1)));
-				while (cardCount >= box.getMaxCardsPerDay()) {
-					interval += 1;
-					newTime = data.getSystemTime().plusDays(interval);
-					cardCount = daoProvider.getScheduledCardDao().selectCardCountOfDay(readonlyHandle, box.getBoxId(),
-							stripTime(newTime), stripTime(newTime.plusDays(1)));
-				}
-			}
-			data.getModel().setNextScheduledCardScheduledCardId(data.getUuid());
-			data.getModel().setNextScheduledCardEf(ef);
-			data.getModel().setNextScheduledCardInterval(interval);
-			data.getModel().setNextScheduledCardCount(count);
-			data.getModel().setNextScheduledCardN(n);
-			data.getModel().setNextScheduledCardScheduledDate(newTime);
-			data.getModel().setNextScheduledCardLastQuality(quality);
-			data.getModel().setNextScheduledCardCreatedDate(data.getSystemTime());
-
-			data.getModel().setCardId(scheduledCard.getCardId());
-			data.getModel().setBoxId(scheduledCard.getBoxId());
-
-			data.getModel().setScoredCardScoredDate(data.getSystemTime());
-
-			this.addScoreOutcome(data);
-			ReinforceCardModel reinforceCard = daoProvider.getReinforceCardDao().selectByScheduledCardId(readonlyHandle,
-					scheduledCard.getScheduledCardId());
-			if (quality <= 3 && reinforceCard == null) {
-				this.addReinforceOutcome(data);
-				data.getModel().setReinforceCardId(data.getUuid());
-				data.getModel().setReinforceCardCreatedDate(data.getSystemTime());
-			}
-
-			data.getModel().setIntervalDifference(interval - calculatedInterval); 
+			n++;
 		} else {
-			data.getModel().setIntervalDifference(0); 
+			n = 0;
+			interval = 1;
+		}
+		Integer calculatedInterval = interval;
+
+		Float qFactor = (float) (5 - quality);
+		ef = (ef + (0.1F - qFactor * (0.08F + qFactor * 0.02F)));
+		if (ef < 1.3) {
+			ef = 1.3F;
 		}
 
+		if (box.getMaxInterval() != null && interval > box.getMaxInterval()) {
+			interval = box.getMaxInterval();
+		}
+		LocalDateTime newTime = data.getSystemTime().plusDays(interval);
+		if (box.getMaxCardsPerDay() != null) {
+			Integer cardCount = daoProvider.getScheduledCardDao().selectCardCountOfDay(readonlyHandle, box.getBoxId(),
+					stripTime(newTime), stripTime(newTime.plusDays(1)));
+			while (cardCount >= box.getMaxCardsPerDay()) {
+				interval += 1;
+				newTime = data.getSystemTime().plusDays(interval);
+				cardCount = daoProvider.getScheduledCardDao().selectCardCountOfDay(readonlyHandle, box.getBoxId(),
+						stripTime(newTime), stripTime(newTime.plusDays(1)));
+			}
+		}
+		data.getModel().setEf(ef);
+		data.getModel().setInterval(calculatedInterval);
+		data.getModel().setCount(count);
+		data.getModel().setN(n);
+		data.getModel().setScheduledDate(newTime);
+		data.getModel().setQuality(quality);
+
+		data.getModel().setCardId(scheduledCard.getCardId());
+		data.getModel().setBoxId(scheduledCard.getBoxId());
+
+		data.getModel().setScoredCardScoredDate(data.getSystemTime());
+
+		this.addScoreOutcome(data);
+		ReinforceCardModel reinforceCard = daoProvider.getReinforceCardDao().selectByScheduledCardId(readonlyHandle,
+				scheduledCard.getScheduledCardId());
+		if (quality <= 3 && reinforceCard == null) {
+			this.addReinforceOutcome(data);
+			data.getModel().setReinforceCardId(data.getUuid());
+			data.getModel().setReinforceCardCreatedDate(data.getSystemTime());
+		}
+
+		data.getModel().setIntervalDifference(interval - calculatedInterval);
 
 		data.getModel().setMaxCardsPerDay(box.getMaxCardsPerDay());
 		data.getModel().setMaxInterval(box.getMaxInterval());

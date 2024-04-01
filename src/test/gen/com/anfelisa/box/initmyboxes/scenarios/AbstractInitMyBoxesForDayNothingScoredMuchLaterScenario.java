@@ -420,9 +420,8 @@ public abstract class AbstractInitMyBoxesForDayNothingScoredMuchLaterScenario ex
 			"\"interval\" : 1," + 
 			"\"lastQuality\" : null," + 
 			"\"n\" : 1," + 
-			"\"quality\" : null," + 
 			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : \"2020-07-19T10:30\"," + 
+			"\"scheduledDate\" : \"2020-07-19T02:00\"," + 
 			"\"scoredDate\" : null} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
@@ -441,9 +440,8 @@ public abstract class AbstractInitMyBoxesForDayNothingScoredMuchLaterScenario ex
 			"\"interval\" : 1," + 
 			"\"lastQuality\" : null," + 
 			"\"n\" : 1," + 
-			"\"quality\" : null," + 
 			"\"scheduledCardId\" : \"c3-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : \"2020-07-19T10:30\"," + 
+			"\"scheduledDate\" : \"2020-07-19T02:00\"," + 
 			"\"scoredDate\" : null} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
@@ -462,9 +460,8 @@ public abstract class AbstractInitMyBoxesForDayNothingScoredMuchLaterScenario ex
 			"\"interval\" : 1," + 
 			"\"lastQuality\" : null," + 
 			"\"n\" : 1," + 
-			"\"quality\" : null," + 
 			"\"scheduledCardId\" : \"c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : \"2020-07-19T10:30\"," + 
+			"\"scheduledDate\" : \"2020-07-19T02:00\"," + 
 			"\"scoredDate\" : null} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);

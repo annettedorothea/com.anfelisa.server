@@ -248,7 +248,6 @@ public abstract class AbstractScheduleCardsAsAdminScenario extends BaseScenario 
 			"\"interval\" : 1," + 
 			"\"lastQuality\" : null," + 
 			"\"n\" : 1," + 
-			"\"quality\" : null," + 
 			"\"scheduledCardId\" : \"c6-" + this.getTestId() + "-sc6-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
 			"\"scoredDate\" : null} ",

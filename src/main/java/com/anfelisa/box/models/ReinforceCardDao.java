@@ -27,7 +27,7 @@ public class ReinforceCardDao extends AbstractReinforceCardDao {
 						+ "c.cardid, "
 						+ "sc.scheduleddate, "
 						+ "r.changedate, "
-						+ "sc.quality as lastQuality, "
+						+ "sc.lastQuality as lastQuality, "
 						+ "c.given, "
 						+ "c.wanted, "
 						+ "c.categoryid, "

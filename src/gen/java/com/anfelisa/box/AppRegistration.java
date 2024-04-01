@@ -87,10 +87,6 @@ public class AppRegistration {
 			viewProvider.scheduledCardView.score((Data<com.anfelisa.box.models.ScoreCardModel>) data, handle);
 		});
 		
-		viewProvider.addConsumer("com.anfelisa.box.events.ScoreCardScoreEvent", (data, handle) -> {
-			viewProvider.scheduledCardView.scheduleNext((Data<com.anfelisa.box.models.ScoreCardModel>) data, handle);
-		});
-		
 		viewProvider.addConsumer("com.anfelisa.box.events.ScoreCardReinforceEvent", (data, handle) -> {
 			viewProvider.reinforceCardView.add((Data<com.anfelisa.box.models.ScoreCardModel>) data, handle);
 		});

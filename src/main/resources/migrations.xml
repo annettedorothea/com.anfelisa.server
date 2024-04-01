@@ -382,14 +382,17 @@
 
 	<changeSet id="017" author="annette">
 
-		<dropUniqueConstraint constraintName="timeline_type_uuid_key" tableName="timeline" uniqueColumns="type, uuid"/>  
+		<dropUniqueConstraint
+			constraintName="timeline_type_uuid_key" tableName="timeline"
+			uniqueColumns="type, uuid" />
 
 	</changeSet>
 
 	<changeSet id="018" author="annette">
 
 		<addColumn tableName="box">
-			<column name="reverse" type="boolean" defaultValueBoolean="false">
+			<column name="reverse" type="boolean"
+				defaultValueBoolean="false">
 				<constraints nullable="false" />
 			</column>
 		</addColumn>
@@ -404,10 +407,25 @@
 	<changeSet id="020" author="annette">
 
 		<addColumn tableName="box">
-			<column name="archived" type="boolean" defaultValueBoolean="false">
+			<column name="archived" type="boolean"
+				defaultValueBoolean="false">
 				<constraints nullable="false" />
 			</column>
 		</addColumn>
+
+	</changeSet>
+
+	<changeSet id="021" author="annette">
+
+		<sql>
+			delete from scheduledcard where quality is not null
+		</sql>
+
+		<dropColumn columnName="quality"
+			tableName="scheduledcard" />
+
+		<addUniqueConstraint columnNames="boxid, cardid"
+			tableName="scheduledcard" />
 
 	</changeSet>
 

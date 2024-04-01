@@ -455,7 +455,6 @@ public abstract class AbstractDoNotScheduleCardThatWasAccidentallyAlreadySchedul
 				HttpResponse<com.anfelisa.box.data.ScoreCardResponse> response_0 = when_0();
 				com.anfelisa.box.data.ScoreCardResponse actualResponse_0 = then_0(response_0);
 				this.scoredCardWasNotChanged();
-				this.newScheduledCardWasNotCreated();
 				
 		
 		} else {
@@ -472,27 +471,19 @@ public abstract class AbstractDoNotScheduleCardThatWasAccidentallyAlreadySchedul
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c4-" + this.getTestId() + "\"," + 
-			"\"count\" : 0," + 
+			"\"count\" : 2," + 
 			"\"createdDate\" : \"2020-04-18T10:30\"," + 
-			"\"ef\" : \"2.5F\"," + 
-			"\"interval\" : 1," + 
-			"\"lastQuality\" : null," + 
-			"\"n\" : 1," + 
-			"\"quality\" : 5," + 
+			"\"ef\" : \"2.6F\"," + 
+			"\"interval\" : 16," + 
+			"\"lastQuality\" : 4," + 
+			"\"n\" : 3," + 
 			"\"scheduledCardId\" : \"c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
-			"\"scoredDate\" : \"2020-04-18T16:55\"} ",
+			"\"scheduledDate\" : \"2020-05-05T16:55\"," + 
+			"\"scoredDate\" : \"2020-04-19T16:55\"} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
 	
 		LOG.info("THEN: scoredCardWasNotChanged passed");
-	}
-	private void newScheduledCardWasNotCreated() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "score-scheduled-" + this.getTestId() + "");
-		
-		assertIsNull(actual);
-	
-		LOG.info("THEN: newScheduledCardWasNotCreated passed");
 	}
 		
 	@Override

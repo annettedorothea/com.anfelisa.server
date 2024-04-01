@@ -15,7 +15,6 @@ public class BoxDao extends AbstractBoxDao {
 		return handle.getHandle().createQuery("SELECT "
 				+ "(SELECT count(scheduledcardid) FROM public.scheduledcard "
 				+ "WHERE boxid = b.boxid "
-				+ "AND quality is null "
 				+ "AND scheduledDate >= :today "
 				+ "AND scheduledDate < :endofday) + "
 				+ "(select count(reinforcecardid) from public.reinforcecard "
@@ -42,13 +41,13 @@ public class BoxDao extends AbstractBoxDao {
 		LocalDateTime day7 = day1.plusDays(6);
 		LocalDateTime day8 = day1.plusDays(7);
 		return handle.getHandle().createQuery("select count from ("
-				+ "SELECT count(scheduledcardid) as count, 1 as day FROM public.scheduledcard WHERE boxid = :boxid AND quality is null AND scheduledDate >= :day1 AND scheduledDate < :day2 UNION "
-				+ "SELECT count(scheduledcardid) as count, 2 as day FROM public.scheduledcard WHERE boxid = :boxid AND quality is null AND scheduledDate >= :day2 AND scheduledDate < :day3 UNION "
-				+ "SELECT count(scheduledcardid) as count, 3 as day FROM public.scheduledcard WHERE boxid = :boxid AND quality is null AND scheduledDate >= :day3 AND scheduledDate < :day4 UNION "
-				+ "SELECT count(scheduledcardid) as count, 4 as day FROM public.scheduledcard WHERE boxid = :boxid AND quality is null AND scheduledDate >= :day4 AND scheduledDate < :day5 UNION "
-				+ "SELECT count(scheduledcardid) as count, 5 as day FROM public.scheduledcard WHERE boxid = :boxid AND quality is null AND scheduledDate >= :day5 AND scheduledDate < :day6 UNION "
-				+ "SELECT count(scheduledcardid) as count, 6 as day FROM public.scheduledcard WHERE boxid = :boxid AND quality is null AND scheduledDate >= :day6 AND scheduledDate < :day7 UNION "
-				+ "SELECT count(scheduledcardid) as count, 7 as day FROM public.scheduledcard WHERE boxid = :boxid AND quality is null AND scheduledDate >= :day7 AND scheduledDate < :day8) as countOfDays order by day"
+				+ "SELECT count(scheduledcardid) as count, 1 as day FROM public.scheduledcard WHERE boxid = :boxid AND scheduledDate >= :day1 AND scheduledDate < :day2 UNION "
+				+ "SELECT count(scheduledcardid) as count, 2 as day FROM public.scheduledcard WHERE boxid = :boxid AND scheduledDate >= :day2 AND scheduledDate < :day3 UNION "
+				+ "SELECT count(scheduledcardid) as count, 3 as day FROM public.scheduledcard WHERE boxid = :boxid AND scheduledDate >= :day3 AND scheduledDate < :day4 UNION "
+				+ "SELECT count(scheduledcardid) as count, 4 as day FROM public.scheduledcard WHERE boxid = :boxid AND scheduledDate >= :day4 AND scheduledDate < :day5 UNION "
+				+ "SELECT count(scheduledcardid) as count, 5 as day FROM public.scheduledcard WHERE boxid = :boxid AND scheduledDate >= :day5 AND scheduledDate < :day6 UNION "
+				+ "SELECT count(scheduledcardid) as count, 6 as day FROM public.scheduledcard WHERE boxid = :boxid AND scheduledDate >= :day6 AND scheduledDate < :day7 UNION "
+				+ "SELECT count(scheduledcardid) as count, 7 as day FROM public.scheduledcard WHERE boxid = :boxid AND scheduledDate >= :day7 AND scheduledDate < :day8) as countOfDays order by day"
 				)
 				.bind("boxid", boxId)
 				.bind("day1", day1)
@@ -65,12 +64,12 @@ public class BoxDao extends AbstractBoxDao {
 	public List<BoxStatisticsModel> selectStatisticsByUserId(PersistenceHandle handle, String userId) {
  		return handle.getHandle().createQuery("SELECT "
 				+ "b.boxid, "
-				+ "(select count(*) from (SELECT lastquality FROM scheduledcard where boxid = b.boxid and quality is null and scheduleddate is not null) as qualities where lastquality = 0) as quality0Count, "
-				+ "(select count(*) from (SELECT lastquality FROM scheduledcard where boxid = b.boxid and quality is null and scheduleddate is not null) as qualities where lastquality = 1) as quality1Count, "
-				+ "(select count(*) from (SELECT lastquality FROM scheduledcard where boxid = b.boxid and quality is null and scheduleddate is not null) as qualities where lastquality = 2) as quality2Count, "
-				+ "(select count(*) from (SELECT lastquality FROM scheduledcard where boxid = b.boxid and quality is null and scheduleddate is not null) as qualities where lastquality = 3) as quality3Count, "
-				+ "(select count(*) from (SELECT lastquality FROM scheduledcard where boxid = b.boxid and quality is null and scheduleddate is not null) as qualities where lastquality = 4) as quality4Count, "
-				+ "(select count(*) from (SELECT lastquality FROM scheduledcard where boxid = b.boxid and quality is null and scheduleddate is not null) as qualities where lastquality = 5) as quality5Count, "
+				+ "(select count(*) from (SELECT lastquality FROM scheduledcard where boxid = b.boxid and scheduleddate is not null) as qualities where lastquality = 0) as quality0Count, "
+				+ "(select count(*) from (SELECT lastquality FROM scheduledcard where boxid = b.boxid and scheduleddate is not null) as qualities where lastquality = 1) as quality1Count, "
+				+ "(select count(*) from (SELECT lastquality FROM scheduledcard where boxid = b.boxid and scheduleddate is not null) as qualities where lastquality = 2) as quality2Count, "
+				+ "(select count(*) from (SELECT lastquality FROM scheduledcard where boxid = b.boxid and scheduleddate is not null) as qualities where lastquality = 3) as quality3Count, "
+				+ "(select count(*) from (SELECT lastquality FROM scheduledcard where boxid = b.boxid and scheduleddate is not null) as qualities where lastquality = 4) as quality4Count, "
+				+ "(select count(*) from (SELECT lastquality FROM scheduledcard where boxid = b.boxid and scheduleddate is not null) as qualities where lastquality = 5) as quality5Count, "
 				+ "(select count(cardid) from card where rootcategoryid = b.categoryId) as cardsCount "
  				+ "FROM public.box b "
  				+ "where userid = :userid and b.archived = false")
@@ -84,10 +83,13 @@ public class BoxDao extends AbstractBoxDao {
 				+ "(SELECT count(scheduledcardid) FROM public.scheduledcard "
 				+ "WHERE boxid = :boxid "
 				+ "AND scheduledDate >= :today "
-				+ "and scheduledDate < :endofday) as allTodaysCards, "
+				+ "and scheduledDate < :endofday) + "
 				+ "(SELECT count(scheduledcardid) FROM public.scheduledcard "
 				+ "WHERE boxid = :boxid "
-				+ "AND quality is null "
+				+ "AND scoredDate >= :today "
+				+ "and scoredDate < :endofday) as allTodaysCards, "
+				+ "(SELECT count(scheduledcardid) FROM public.scheduledcard "
+				+ "WHERE boxid = :boxid "
 				+ "AND scheduledDate >= :today "
 				+ "AND scheduledDate < :endofday) + "
 				+ "(select count(reinforcecardid) from public.reinforcecard where boxid = :boxid ) as openTodaysCards")
@@ -98,9 +100,16 @@ public class BoxDao extends AbstractBoxDao {
 		return optional.isPresent() ? optional.get() : null;
 	}
 
-	public List<InitBoxesModel> selectInitBoxesModelByUserId(PersistenceHandle handle, String userId, LocalDateTime today) {
+	public List<com.anfelisa.box.models.BoxModel> selectUnarchivedBoxesByUserId(PersistenceHandle handle, String userId) {
+		return handle.getHandle().createQuery("SELECT boxid, userid, categoryid, maxinterval, maxcardsperday, reverse, archived FROM \"box\" "
+				+ "where userid=:userid and archived = false")
+			.bind("userid", userId)
+			.map(new BoxMapper())
+			.list();
+	}
+	public List<InitBoxesModel> selectUnarchievedBoxesByUserId(PersistenceHandle handle, String userId, LocalDateTime today) {
 		return handle.getHandle().createQuery("SELECT "
-				+ "(select min(scheduleddate) from scheduledcard where boxid = b.boxid and quality is null) as minscheduleddate, "
+				+ "(select min(scheduleddate) from scheduledcard where boxid = b.boxid) as minscheduleddate, "
 				+ "b.boxid "
 				+ "FROM public.box b where userid = :userid and archived = false")
 				.bind("userid", userId)
@@ -134,7 +143,7 @@ public class BoxDao extends AbstractBoxDao {
 				+ "b.boxId, b.maxinterval, b.maxcardsperday,"
 				+ "c.categoryname, c.dictionarylookup, c.givenlanguage, c.wantedLanguage, c.categoryid,"
 				+ "(select count(cardid) from card where rootcategoryid = c.categoryid) as allcards,"
-				+ "(select count(scheduledcardid) from scheduledcard where boxid = :boxid and quality is null AND scheduleddate is not null) as allactivecards, "
+				+ "(select count(scheduledcardid) from scheduledcard where boxid = :boxid AND scheduleddate is not null) as allactivecards, "
 				+ "(select editable from useraccesstocategory where userid = b.userid and categoryid = b.categoryid) as editable " 
 				+ "FROM \"box\" b, category c "
 				+ "WHERE b.boxid = :boxid "

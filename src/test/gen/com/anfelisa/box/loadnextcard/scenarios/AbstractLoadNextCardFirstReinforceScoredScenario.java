@@ -531,12 +531,12 @@ public abstract class AbstractLoadNextCardFirstReinforceScoredScenario extends B
 				"\"boxName\" : \"cat\"," + 
 				"\"nextCard\" : { \"cardId\" : \"c3-" + this.getTestId() + "\"," + 
 				"\"categoryId\" : \"cat1-" + this.getTestId() + "\"," + 
-				"\"count\" : 0," + 
+				"\"count\" : 1," + 
 				"\"given\" : \"3given\"," + 
 				"\"lastQuality\" : 1," + 
 				"\"reinforceCardId\" : \"score1-" + this.getTestId() + "\"," + 
 				"\"rootCategoryId\" : \"boxId-" + this.getTestId() + "\"," + 
-				"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
+				"\"scheduledDate\" : \"2020-04-19T16:35\"," + 
 				"\"scoredDate\" : \"2020-04-18T16:35\"," + 
 				"\"wanted\" : \"3wanted\"," + 
 				"\"categoryName\" : \"level 1 #1\"}} ", com.anfelisa.box.models.NextCardModel.class);

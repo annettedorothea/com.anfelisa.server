@@ -382,11 +382,11 @@ public abstract class AbstractScoreCard3WhenNIs0Scenario extends BaseScenario {
 		this.callSquishyDataProviderPutSystemTime(uuid, LocalDateTime.parse("20200419 16:55", DateTimeFormatter.ofPattern("yyyyMMdd HH:mm")));
 		com.anfelisa.box.data.ScoreCardPayload payload_0 = objectMapper.readValue("{" +
 			"\"scoredCardQuality\" : 3," + 
-			"\"scheduledCardId\" : \"score0-" + this.getTestId() + "\"} ",
+			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"} ",
 				com.anfelisa.box.data.ScoreCardPayload.class);
 		com.anfelisa.box.models.ScoreCardModel model_0 = objectMapper.readValue("{" +
 			"\"scoredCardQuality\" : 3," + 
-			"\"scheduledCardId\" : \"score0-" + this.getTestId() + "\"} ", com.anfelisa.box.models.ScoreCardModel.class);
+			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"} ", com.anfelisa.box.models.ScoreCardModel.class);
 		Data<com.anfelisa.box.models.ScoreCardModel> data_0 = new Data<com.anfelisa.box.models.ScoreCardModel>(uuid);
 		data_0.setModel(model_0);
 		HttpResponse<com.anfelisa.box.data.ScoreCardResponse> response = 
@@ -454,7 +454,7 @@ public abstract class AbstractScoreCard3WhenNIs0Scenario extends BaseScenario {
 			
 				HttpResponse<com.anfelisa.box.data.ScoreCardResponse> response_0 = when_0();
 				com.anfelisa.box.data.ScoreCardResponse actualResponse_0 = then_0(response_0);
-				this.newScheduledCardWasCreated();
+				this.scheduledCardWasUpdated();
 				
 		
 		} else {
@@ -465,26 +465,25 @@ public abstract class AbstractScoreCard3WhenNIs0Scenario extends BaseScenario {
 	}
 	
 	
-	private void newScheduledCardWasCreated() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "n0-" + this.getTestId() + "");
+	private void scheduledCardWasUpdated() throws Exception {
+		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c1-" + this.getTestId() + "\"," + 
 			"\"count\" : 2," + 
-			"\"createdDate\" : \"2020-04-19T16:55\"," + 
+			"\"createdDate\" : \"2020-04-18T10:30\"," + 
 			"\"ef\" : \"1.56F\"," + 
 			"\"interval\" : 1," + 
 			"\"lastQuality\" : 3," + 
 			"\"n\" : 1," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"n0-" + this.getTestId() + "\"," + 
+			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-20T16:55\"," + 
-			"\"scoredDate\" : null} ",
+			"\"scoredDate\" : \"2020-04-19T16:55\"} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
 	
-		LOG.info("THEN: newScheduledCardWasCreated passed");
+		LOG.info("THEN: scheduledCardWasUpdated passed");
 	}
 		
 	@Override

@@ -87,7 +87,7 @@ ACE
 			intervalDifference
 			maxCardsPerDay
 			maxInterval
-		on score (ScheduledCard.score ScheduledCard.scheduleNext)
+		on score (ScheduledCard.score)
 		on reinforce (ReinforceCard.add)
 		
 
@@ -179,7 +179,6 @@ views
 	
 	ScheduledCard { 
 		score(ScoreCard)
-		scheduleNext(ScoreCard)
 		postponeCards(InitMyBoxesData)
 		deleteAll(DeleteBox)
 	}
@@ -233,7 +232,6 @@ models
 		NotNull Integer count
 		DateTime scheduledDate
 		Integer lastQuality
-		Integer quality
 		DateTime scoredDate
 	}
 
@@ -292,7 +290,8 @@ models
 		List String outdatedReinforceCardsIds
 	}
 	PostponeCards {
-		String boxId
+		String scheduledCardId
+		DateTime scheduledDate
 	}
 
 	BoxUpdate {
@@ -359,14 +358,12 @@ models
 	ScoreCard {
 		String cardId
 		
-		String nextScheduledCardScheduledCardId
-		DateTime nextScheduledCardCreatedDate
-		Float nextScheduledCardEf
-		Integer nextScheduledCardInterval
-		Integer nextScheduledCardN
-		Integer nextScheduledCardCount
-		DateTime nextScheduledCardScheduledDate
-		Integer nextScheduledCardLastQuality
+		Float ef
+		Integer interval
+		Integer n
+		Integer count
+		DateTime scheduledDate
+		Integer quality
 		
 		String scheduledCardId
 		Integer scoredCardQuality

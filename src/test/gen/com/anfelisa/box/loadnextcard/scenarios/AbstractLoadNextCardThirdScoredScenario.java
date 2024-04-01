@@ -494,12 +494,12 @@ public abstract class AbstractLoadNextCardThirdScoredScenario extends BaseScenar
 			com.anfelisa.box.models.NextCardModel expectedData = objectMapper.readValue("{" +
 				"\"nextCard\" : { \"cardId\" : \"c1-" + this.getTestId() + "\"," + 
 				"\"categoryId\" : \"cat1-" + this.getTestId() + "\"," + 
-				"\"count\" : 0," + 
+				"\"count\" : 1," + 
 				"\"given\" : \"given\"," + 
 				"\"lastQuality\" : 0," + 
 				"\"reinforceCardId\" : \"score0-" + this.getTestId() + "\"," + 
 				"\"rootCategoryId\" : \"boxId-" + this.getTestId() + "\"," + 
-				"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
+				"\"scheduledDate\" : \"2020-04-19T16:30\"," + 
 				"\"scoredDate\" : \"2020-04-18T16:30\"," + 
 				"\"wanted\" : \"wanted\"," + 
 				"\"categoryName\" : \"level 1 #1\"}," + 

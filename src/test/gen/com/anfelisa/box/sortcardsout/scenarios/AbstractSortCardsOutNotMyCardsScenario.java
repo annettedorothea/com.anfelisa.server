@@ -452,63 +452,21 @@ public abstract class AbstractSortCardsOutNotMyCardsScenario extends BaseScenari
 	private void card1WasNotSortedOut() throws Exception {
 		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
-		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
-			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
-			"\"cardId\" : \"c1-" + this.getTestId() + "\"," + 
-			"\"count\" : 0," + 
-			"\"createdDate\" : \"2020-04-18T10:30\"," + 
-			"\"ef\" : \"2.5F\"," + 
-			"\"interval\" : 1," + 
-			"\"lastQuality\" : null," + 
-			"\"n\" : 1," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
-			"\"scoredDate\" : null} ",
-		com.anfelisa.box.models.ScheduledCardModel.class);
-		assertThat(actual, expected);
+		assertIsNotNull(actual);
 	
 		LOG.info("THEN: card1WasNotSortedOut passed");
 	}
 	private void card3WasNotSortedOut() throws Exception {
 		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c3-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
-		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
-			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
-			"\"cardId\" : \"c3-" + this.getTestId() + "\"," + 
-			"\"count\" : 0," + 
-			"\"createdDate\" : \"2020-04-18T10:30\"," + 
-			"\"ef\" : \"2.5F\"," + 
-			"\"interval\" : 1," + 
-			"\"lastQuality\" : null," + 
-			"\"n\" : 1," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"c3-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
-			"\"scoredDate\" : null} ",
-		com.anfelisa.box.models.ScheduledCardModel.class);
-		assertThat(actual, expected);
+		assertIsNotNull(actual);
 	
 		LOG.info("THEN: card3WasNotSortedOut passed");
 	}
 	private void card4WasNotSortedOut() throws Exception {
 		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
-		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
-			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
-			"\"cardId\" : \"c4-" + this.getTestId() + "\"," + 
-			"\"count\" : 0," + 
-			"\"createdDate\" : \"2020-04-18T10:30\"," + 
-			"\"ef\" : \"2.5F\"," + 
-			"\"interval\" : 1," + 
-			"\"lastQuality\" : null," + 
-			"\"n\" : 1," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
-			"\"scoredDate\" : null} ",
-		com.anfelisa.box.models.ScheduledCardModel.class);
-		assertThat(actual, expected);
+		assertIsNotNull(actual);
 	
 		LOG.info("THEN: card4WasNotSortedOut passed");
 	}

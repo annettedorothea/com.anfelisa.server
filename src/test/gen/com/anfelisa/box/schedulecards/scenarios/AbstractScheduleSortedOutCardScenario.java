@@ -445,7 +445,7 @@ public abstract class AbstractScheduleSortedOutCardScenario extends BaseScenario
 	}
 	
 	private HttpResponse<Object> when_0() throws Exception {
-		String uuid = "again-" + this.getTestId() + "";
+		String uuid = "a-" + this.getTestId() + "";
 		this.callSquishyDataProviderPutSystemTime(uuid, LocalDateTime.parse("20200420 09:30", DateTimeFormatter.ofPattern("yyyyMMdd HH:mm")));
 		com.anfelisa.box.data.ScheduleCardsPayload payload_0 = objectMapper.readValue("{" +
 			"\"cardIds\" : [ \"c1-" + this.getTestId() + "\"]," + 
@@ -510,19 +510,18 @@ public abstract class AbstractScheduleSortedOutCardScenario extends BaseScenario
 	
 	
 	private void cardWasScheduled() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "score0-" + this.getTestId() + "");
+		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c1-" + this.getTestId() + "-a-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c1-" + this.getTestId() + "\"," + 
-			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:30\"," + 
-			"\"ef\" : \"1.7F\"," + 
+			"\"count\" : 0," + 
+			"\"createdDate\" : \"2020-04-20T09:30\"," + 
+			"\"ef\" : \"2.5F\"," + 
 			"\"interval\" : 1," + 
-			"\"lastQuality\" : 0," + 
-			"\"n\" : 0," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"score0-" + this.getTestId() + "\"," + 
+			"\"lastQuality\" : null," + 
+			"\"n\" : 1," + 
+			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-a-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-20T09:30\"," + 
 			"\"scoredDate\" : null} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);

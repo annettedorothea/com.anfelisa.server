@@ -422,7 +422,6 @@ public abstract class AbstractScoreCard5Scenario extends BaseScenario {
 				HttpResponse<com.anfelisa.box.data.ScoreCardResponse> response_0 = when_0();
 				com.anfelisa.box.data.ScoreCardResponse actualResponse_0 = then_0(response_0);
 				this.cardWasScored();
-				this.newScheduledCardWasCreated();
 				this.reinforceCardWasNotCreated();
 				
 		
@@ -440,41 +439,19 @@ public abstract class AbstractScoreCard5Scenario extends BaseScenario {
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c4-" + this.getTestId() + "\"," + 
-			"\"count\" : 0," + 
+			"\"count\" : 1," + 
 			"\"createdDate\" : \"2020-04-18T10:30\"," + 
-			"\"ef\" : \"2.5F\"," + 
-			"\"interval\" : 1," + 
-			"\"lastQuality\" : null," + 
-			"\"n\" : 1," + 
-			"\"quality\" : 5," + 
+			"\"ef\" : \"2.6F\"," + 
+			"\"interval\" : 6," + 
+			"\"lastQuality\" : 5," + 
+			"\"n\" : 2," + 
 			"\"scheduledCardId\" : \"c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
+			"\"scheduledDate\" : \"2020-04-24T16:55\"," + 
 			"\"scoredDate\" : \"2020-04-18T16:55\"} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
 	
 		LOG.info("THEN: cardWasScored passed");
-	}
-	private void newScheduledCardWasCreated() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "score5-" + this.getTestId() + "");
-		
-		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
-			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
-			"\"cardId\" : \"c4-" + this.getTestId() + "\"," + 
-			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:55\"," + 
-			"\"ef\" : \"2.6F\"," + 
-			"\"interval\" : 6," + 
-			"\"lastQuality\" : 5," + 
-			"\"n\" : 2," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"score5-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : \"2020-04-24T16:55\"," + 
-			"\"scoredDate\" : null} ",
-		com.anfelisa.box.models.ScheduledCardModel.class);
-		assertThat(actual, expected);
-	
-		LOG.info("THEN: newScheduledCardWasCreated passed");
 	}
 	private void reinforceCardWasNotCreated() throws Exception {
 		com.anfelisa.box.models.ReinforceCardModel actual = daoProvider.getReinforceCardDao().selectByReinforceCardId(handle, "score5-" + this.getTestId() + "");

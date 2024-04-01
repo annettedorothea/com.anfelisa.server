@@ -452,7 +452,6 @@ public abstract class AbstractInitMyBoxesForDayArchivedScenario extends BaseScen
 			"\"interval\" : 1," + 
 			"\"lastQuality\" : null," + 
 			"\"n\" : 1," + 
-			"\"quality\" : null," + 
 			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
 			"\"scoredDate\" : null} ",
@@ -473,7 +472,6 @@ public abstract class AbstractInitMyBoxesForDayArchivedScenario extends BaseScen
 			"\"interval\" : 1," + 
 			"\"lastQuality\" : null," + 
 			"\"n\" : 1," + 
-			"\"quality\" : null," + 
 			"\"scheduledCardId\" : \"c3-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
 			"\"scoredDate\" : null} ",
@@ -494,7 +492,6 @@ public abstract class AbstractInitMyBoxesForDayArchivedScenario extends BaseScen
 			"\"interval\" : 1," + 
 			"\"lastQuality\" : null," + 
 			"\"n\" : 1," + 
-			"\"quality\" : null," + 
 			"\"scheduledCardId\" : \"c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-18T10:30\"," + 
 			"\"scoredDate\" : null} ",

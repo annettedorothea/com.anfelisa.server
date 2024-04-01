@@ -50,12 +50,12 @@ public class ScheduleCardsCommand extends AbstractScheduleCardsCommand {
 					throwIllegalArgumentException("cardDoesNotExist");
 				}
 				ScheduledCardModel scheduledCard = daoProvider.getScheduledCardDao()
-						.selectUnscoredByCardIdAndBoxId(readonlyHandle, cardId, box.getBoxId());
+						.selectByCardIdAndBoxId(readonlyHandle, cardId, box.getBoxId());
 				ScheduledCardModel newScheduledCard;
 				if (scheduledCard == null) {
 					newScheduledCard = new ScheduledCardModel(
 							combineUuids(cardId, data.getUuid()), cardId, box.getBoxId(),
-							data.getSystemTime(), 2.5F, 1, 1, 0, data.getSystemTime(), null,
+							data.getSystemTime(), 2.5F, 1, 1, 0, data.getSystemTime(),
 							null, null);
 					data.getModel().getNewScheduledCards().add(newScheduledCard);
 				} else {

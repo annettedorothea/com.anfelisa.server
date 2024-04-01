@@ -494,11 +494,8 @@ public abstract class AbstractInitMyBoxesForDayWithScoredAndReinforceCardsOneDay
 			
 				HttpResponse<Object> response_0 = when_0();
 				then_0(response_0);
-				this.noChangeForCard1();
 				this.reinforceCard1WasDeleted();
-				this.noChangeForCard3();
 				this.reinforceCard3WasDeleted();
-				this.noChangeForCard4();
 				
 		
 		} else {
@@ -509,27 +506,6 @@ public abstract class AbstractInitMyBoxesForDayWithScoredAndReinforceCardsOneDay
 	}
 	
 	
-	private void noChangeForCard1() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "score0-" + this.getTestId() + "");
-		
-		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
-			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
-			"\"cardId\" : \"c1-" + this.getTestId() + "\"," + 
-			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:30\"," + 
-			"\"ef\" : \"1.7F\"," + 
-			"\"interval\" : 1," + 
-			"\"lastQuality\" : 0," + 
-			"\"n\" : 0," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"score0-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : \"2020-04-19T16:30\"," + 
-			"\"scoredDate\" : null} ",
-		com.anfelisa.box.models.ScheduledCardModel.class);
-		assertThat(actual, expected);
-	
-		LOG.info("THEN: noChangeForCard1 passed");
-	}
 	private void reinforceCard1WasDeleted() throws Exception {
 		com.anfelisa.box.models.ReinforceCardModel actual = daoProvider.getReinforceCardDao().selectByReinforceCardId(handle, "score0-" + this.getTestId() + "");
 		
@@ -537,54 +513,12 @@ public abstract class AbstractInitMyBoxesForDayWithScoredAndReinforceCardsOneDay
 	
 		LOG.info("THEN: reinforceCard1WasDeleted passed");
 	}
-	private void noChangeForCard3() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "score1-" + this.getTestId() + "");
-		
-		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
-			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
-			"\"cardId\" : \"c3-" + this.getTestId() + "\"," + 
-			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:35\"," + 
-			"\"ef\" : \"1.96F\"," + 
-			"\"interval\" : 1," + 
-			"\"lastQuality\" : 1," + 
-			"\"n\" : 0," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"score1-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : \"2020-04-19T16:35\"," + 
-			"\"scoredDate\" : null} ",
-		com.anfelisa.box.models.ScheduledCardModel.class);
-		assertThat(actual, expected);
-	
-		LOG.info("THEN: noChangeForCard3 passed");
-	}
 	private void reinforceCard3WasDeleted() throws Exception {
 		com.anfelisa.box.models.ReinforceCardModel actual = daoProvider.getReinforceCardDao().selectByReinforceCardId(handle, "score1-" + this.getTestId() + "");
 		
 		assertIsNull(actual);
 	
 		LOG.info("THEN: reinforceCard3WasDeleted passed");
-	}
-	private void noChangeForCard4() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "score5-" + this.getTestId() + "");
-		
-		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
-			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
-			"\"cardId\" : \"c4-" + this.getTestId() + "\"," + 
-			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:55\"," + 
-			"\"ef\" : \"2.6F\"," + 
-			"\"interval\" : 6," + 
-			"\"lastQuality\" : 5," + 
-			"\"n\" : 2," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"score5-" + this.getTestId() + "\"," + 
-			"\"scheduledDate\" : \"2020-04-24T16:55\"," + 
-			"\"scoredDate\" : null} ",
-		com.anfelisa.box.models.ScheduledCardModel.class);
-		assertThat(actual, expected);
-	
-		LOG.info("THEN: noChangeForCard4 passed");
 	}
 		
 	@Override

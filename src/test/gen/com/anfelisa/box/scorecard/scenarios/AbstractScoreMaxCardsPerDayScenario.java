@@ -619,9 +619,9 @@ public abstract class AbstractScoreMaxCardsPerDayScenario extends BaseScenario {
 			
 				HttpResponse<com.anfelisa.box.data.ScoreCardResponse> response_3 = when_3();
 				com.anfelisa.box.data.ScoreCardResponse actualResponse_3 = then_3(response_3);
-				this.newScheduledCard1WasCreated();
-				this.newScheduledCard2WasCreated();
-				this.newScheduledCard3WasCreated();
+				this.card1WasUpdated();
+				this.card2WasUpdated();
+				this.card3WasUpdated();
 				
 		
 		} else {
@@ -635,68 +635,65 @@ public abstract class AbstractScoreMaxCardsPerDayScenario extends BaseScenario {
 	
 	
 	
-	private void newScheduledCard1WasCreated() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "maxCards1-" + this.getTestId() + "");
+	private void card1WasUpdated() throws Exception {
+		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c1-" + this.getTestId() + "\"," + 
 			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:30\"," + 
+			"\"createdDate\" : \"2020-04-18T10:30\"," + 
 			"\"ef\" : \"1.7F\"," + 
 			"\"interval\" : 1," + 
 			"\"lastQuality\" : 0," + 
 			"\"n\" : 0," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"maxCards1-" + this.getTestId() + "\"," + 
+			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-19T16:30\"," + 
-			"\"scoredDate\" : null} ",
+			"\"scoredDate\" : \"2020-04-18T16:30\"} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
 	
-		LOG.info("THEN: newScheduledCard1WasCreated passed");
+		LOG.info("THEN: card1WasUpdated passed");
 	}
-	private void newScheduledCard2WasCreated() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "maxCards2-" + this.getTestId() + "");
+	private void card2WasUpdated() throws Exception {
+		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c3-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c3-" + this.getTestId() + "\"," + 
 			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:30\"," + 
+			"\"createdDate\" : \"2020-04-18T10:30\"," + 
 			"\"ef\" : \"1.7F\"," + 
-			"\"interval\" : 2," + 
+			"\"interval\" : 1," + 
 			"\"lastQuality\" : 0," + 
 			"\"n\" : 0," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"maxCards2-" + this.getTestId() + "\"," + 
+			"\"scheduledCardId\" : \"c3-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-20T16:30\"," + 
-			"\"scoredDate\" : null} ",
+			"\"scoredDate\" : \"2020-04-18T16:30\"} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
 	
-		LOG.info("THEN: newScheduledCard2WasCreated passed");
+		LOG.info("THEN: card2WasUpdated passed");
 	}
-	private void newScheduledCard3WasCreated() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "maxCards3-" + this.getTestId() + "");
+	private void card3WasUpdated() throws Exception {
+		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c4-" + this.getTestId() + "\"," + 
 			"\"count\" : 1," + 
-			"\"createdDate\" : \"2020-04-18T16:30\"," + 
+			"\"createdDate\" : \"2020-04-18T10:30\"," + 
 			"\"ef\" : \"1.7F\"," + 
-			"\"interval\" : 3," + 
+			"\"interval\" : 1," + 
 			"\"lastQuality\" : 0," + 
 			"\"n\" : 0," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"maxCards3-" + this.getTestId() + "\"," + 
+			"\"scheduledCardId\" : \"c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-04-21T16:30\"," + 
-			"\"scoredDate\" : null} ",
+			"\"scoredDate\" : \"2020-04-18T16:30\"} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
 	
-		LOG.info("THEN: newScheduledCard3WasCreated passed");
+		LOG.info("THEN: card3WasUpdated passed");
 	}
 		
 	@Override

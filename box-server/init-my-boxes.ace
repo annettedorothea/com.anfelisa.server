@@ -24,7 +24,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -39,7 +38,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -54,7 +52,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -80,7 +77,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -95,7 +91,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -110,7 +105,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -137,9 +131,8 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
-				scheduledDate: "20200419 10:30" "yyyyMMdd HH:mm",
+				scheduledDate: "20200419 02:00" "yyyyMMdd HH:mm",
 				scoredDate: null
 			}
 			dateWasChangedForThirdCard ScheduledCard selectBy (scheduledCardId: "c3-${testId}-sc1-${testId}") shouldBe 
@@ -152,9 +145,8 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
-				scheduledDate: "20200419 10:30" "yyyyMMdd HH:mm",
+				scheduledDate: "20200419 02:00" "yyyyMMdd HH:mm",
 				scoredDate: null
 			}
 			dateWasChangedForFourthCard ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe 
@@ -167,9 +159,8 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
-				scheduledDate: "20200419 10:30" "yyyyMMdd HH:mm",
+				scheduledDate: "20200419 02:00" "yyyyMMdd HH:mm",
 				scoredDate: null
 			}
 
@@ -194,9 +185,8 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
-				scheduledDate: "20200719 10:30" "yyyyMMdd HH:mm",
+				scheduledDate: "20200719 02:00" "yyyyMMdd HH:mm",
 				scoredDate: null
 			}
 			dateWasChangedForThirdCard ScheduledCard selectBy (scheduledCardId: "c3-${testId}-sc1-${testId}") shouldBe 
@@ -209,9 +199,8 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
-				scheduledDate: "20200719 10:30" "yyyyMMdd HH:mm",
+				scheduledDate: "20200719 02:00" "yyyyMMdd HH:mm",
 				scoredDate: null
 			}
 			dateWasChangedForFourthCard ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe 
@@ -224,9 +213,8 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
-				scheduledDate: "20200719 10:30" "yyyyMMdd HH:mm",
+				scheduledDate: "20200719 02:00" "yyyyMMdd HH:mm",
 				scoredDate: null
 			}
 
@@ -251,9 +239,8 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
-				scheduledDate: "20210120 10:30" "yyyyMMdd HH:mm",
+				scheduledDate: "20210120 02:00" "yyyyMMdd HH:mm",
 				scoredDate: null
 			}
 			dateWasChangedForThirdCard ScheduledCard selectBy (scheduledCardId: "c3-${testId}-sc1-${testId}") shouldBe 
@@ -266,9 +253,8 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
-				scheduledDate: "20210120 10:30" "yyyyMMdd HH:mm",
+				scheduledDate: "20210120 02:00" "yyyyMMdd HH:mm",
 				scoredDate: null
 			}
 			dateWasChangedForFourthCard ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe 
@@ -281,9 +267,8 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
-				scheduledDate: "20210120 10:30" "yyyyMMdd HH:mm",
+				scheduledDate: "20210120 02:00" "yyyyMMdd HH:mm",
 				scoredDate: null
 			}
 
@@ -300,65 +285,63 @@ scenarios
 				authorization "Annette-${testId}" : "password"
 		THEN 200
 		persistence
-			noChangeForCard1 ScheduledCard selectBy ( scheduledCardId: "score0-${testId}" ) shouldBe 
+			noChangeForCard1 ScheduledCard selectBy ( scheduledCardId: "c1-${testId}-sc1-${testId}" ) shouldBe 
 			{
 				boxId: "boxId-${testId}",
 				cardId: "c1-${testId}",
 				count: 1,
-				createdDate: "20200418 16:30" "yyyyMMdd HH:mm",
+				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				ef: "1.7F",
 				interval: 1,
 				lastQuality: 0,
 				n: 0,
-				quality: null,
-				scheduledCardId: "score0-${testId}",
+				scheduledCardId: "c1-${testId}-sc1-${testId}",
 				scheduledDate: "20200419 16:30" "yyyyMMdd HH:mm",
-				scoredDate: null
+				scoredDate: "20200418 16:30" "yyyyMMdd HH:mm"
 			}
-			noChangeForReinforceCard1 ReinforceCard selectBy ( reinforceCardId: "score0-${testId}" ) shouldBe 
+			noChangeReinforce1 ReinforceCard selectBy ( reinforceCardId: "score0-${testId}" ) shouldBe 
 			{
 				boxId: "boxId-${testId}",
 				changeDate: "20200418 16:30" "yyyyMMdd HH:mm",
 				reinforceCardId: "score0-${testId}",
 				scheduledCardId: "c1-${testId}-sc1-${testId}"
 			}
-			noChangeForCard3 ScheduledCard selectBy ( scheduledCardId: "score1-${testId}" ) shouldBe 
+			noChangeForCard2 ScheduledCard selectBy (scheduledCardId: "c3-${testId}-sc1-${testId}") shouldBe 
 			{
 				boxId: "boxId-${testId}",
 				cardId: "c3-${testId}",
 				count: 1,
-				createdDate: "20200418 16:35" "yyyyMMdd HH:mm",
+				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				ef: "1.96F",
 				interval: 1,
 				lastQuality: 1,
 				n: 0,
-				quality: null,
-				scheduledCardId: "score1-${testId}",
+				scheduledCardId: "c3-${testId}-sc1-${testId}",
 				scheduledDate: "20200419 16:35" "yyyyMMdd HH:mm",
-				scoredDate: null
+				scoredDate: "20200418 16:35" "yyyyMMdd HH:mm"
 			}
-			noChangeForReinforceCard3 ReinforceCard selectBy ( reinforceCardId: "score1-${testId}" ) shouldBe 
+			noChangeReinforce2 ReinforceCard selectBy ( reinforceCardId: "score1-${testId}" ) shouldBe 
 			{
 				boxId: "boxId-${testId}",
 				changeDate: "20200418 16:35" "yyyyMMdd HH:mm",
 				reinforceCardId: "score1-${testId}",
 				scheduledCardId: "c3-${testId}-sc1-${testId}"
 			}
-			noChangeForCard4 ScheduledCard selectBy ( scheduledCardId: "score5-${testId}" ) shouldBe 
+			noChangeForCard3 ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe 
 			{
 				boxId: "boxId-${testId}",
 				cardId: "c4-${testId}",
 				count: 1,
-				createdDate: "20200418 16:55" "yyyyMMdd HH:mm",
+				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				ef: "2.6F",
 				interval: 6,
 				lastQuality: 5,
 				n: 2,
-				quality: null,
-				scheduledCardId: "score5-${testId}",
+				scheduledCardId: "c4-${testId}-sc1-${testId}",
 				scheduledDate: "20200424 16:55" "yyyyMMdd HH:mm",
-				scoredDate: null
+				scoredDate: "20200418 16:55" "yyyyMMdd HH:mm"
 			}
+			noChangeReinforce3 ReinforceCard selectBy ( reinforceCardId: "score5-${testId}" ) shouldBe null
 
 	InitMyBoxesForDayWithScoredAndReinforceCardsOneDayLaterDeletesOutdatedReinforceCards
 		GIVEN
@@ -373,53 +356,8 @@ scenarios
 				authorization "Annette-${testId}" : "password"
 		THEN 200
 		persistence
-			noChangeForCard1 ScheduledCard selectBy ( scheduledCardId: "score0-${testId}" ) shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c1-${testId}",
-				count: 1,
-				createdDate: "20200418 16:30" "yyyyMMdd HH:mm",
-				ef: "1.7F",
-				interval: 1,
-				lastQuality: 0,
-				n: 0,
-				quality: null,
-				scheduledCardId: "score0-${testId}",
-				scheduledDate: "20200419 16:30" "yyyyMMdd HH:mm",
-				scoredDate: null
-			}
 			reinforceCard1WasDeleted ReinforceCard selectBy ( reinforceCardId: "score0-${testId}" ) shouldBe null
-			noChangeForCard3 ScheduledCard selectBy ( scheduledCardId: "score1-${testId}" ) shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c3-${testId}",
-				count: 1,
-				createdDate: "20200418 16:35" "yyyyMMdd HH:mm",
-				ef: "1.96F",
-				interval: 1,
-				lastQuality: 1,
-				n: 0,
-				quality: null,
-				scheduledCardId: "score1-${testId}",
-				scheduledDate: "20200419 16:35" "yyyyMMdd HH:mm",
-				scoredDate: null
-			}
 			reinforceCard3WasDeleted ReinforceCard selectBy ( reinforceCardId: "score1-${testId}" ) shouldBe null
-			noChangeForCard4 ScheduledCard selectBy ( scheduledCardId: "score5-${testId}" ) shouldBe 
-			{
-				boxId: "boxId-${testId}",
-				cardId: "c4-${testId}",
-				count: 1,
-				createdDate: "20200418 16:55" "yyyyMMdd HH:mm",
-				ef: "2.6F",
-				interval: 6,
-				lastQuality: 5,
-				n: 2,
-				quality: null,
-				scheduledCardId: "score5-${testId}",
-				scheduledDate: "20200424 16:55" "yyyyMMdd HH:mm",
-				scoredDate: null
-			}
 
 	InitMyBoxesForDayWithScoredAndReinforceCardsTwoDaysLaterPostponesCards
 		GIVEN
@@ -434,52 +372,49 @@ scenarios
 				authorization "Annette-${testId}" : "password"
 		THEN 200
 		persistence
-			card1WasPostponed ScheduledCard selectBy ( scheduledCardId: "score0-${testId}" ) shouldBe 
+			card1WasPostponed ScheduledCard selectBy ( scheduledCardId: "c1-${testId}-sc1-${testId}" ) shouldBe 
 			{
 				boxId: "boxId-${testId}",
 				cardId: "c1-${testId}",
 				count: 1,
-				createdDate: "20200418 16:30" "yyyyMMdd HH:mm",
+				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				ef: "1.7F",
 				interval: 1,
 				lastQuality: 0,
 				n: 0,
-				quality: null,
-				scheduledCardId: "score0-${testId}",
-				scheduledDate: "20200420 16:30" "yyyyMMdd HH:mm",
-				scoredDate: null
+				scheduledCardId: "c1-${testId}-sc1-${testId}",
+				scheduledDate: "20200420 02:00" "yyyyMMdd HH:mm",
+				scoredDate: "20200418 16:30" "yyyyMMdd HH:mm"
 			}
 			reinforceCard1WasDeleted ReinforceCard selectBy ( reinforceCardId: "score0-${testId}" ) shouldBe null
-			card3WasPostponed ScheduledCard selectBy ( scheduledCardId: "score1-${testId}" ) shouldBe 
+			card2WasPostponed ScheduledCard selectBy (scheduledCardId: "c1-${testId}-sc1-${testId}") shouldBe 
 			{
 				boxId: "boxId-${testId}",
-				cardId: "c3-${testId}",
+				cardId: "c1-${testId}",
 				count: 1,
-				createdDate: "20200418 16:35" "yyyyMMdd HH:mm",
-				ef: "1.96F",
+				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
+				ef: "1.7F",
 				interval: 1,
-				lastQuality: 1,
+				lastQuality: 0,
 				n: 0,
-				quality: null,
-				scheduledCardId: "score1-${testId}",
-				scheduledDate: "20200420 16:35" "yyyyMMdd HH:mm",
-				scoredDate: null
+				scheduledCardId: "c1-${testId}-sc1-${testId}",
+				scheduledDate: "20200420 02:00" "yyyyMMdd HH:mm",
+				scoredDate: "20200418 16:30" "yyyyMMdd HH:mm"
 			}
-			reinforceCard3WasDeleted ReinforceCard selectBy ( reinforceCardId: "score1-${testId}" ) shouldBe null
-			card4WasPostponed ScheduledCard selectBy ( scheduledCardId: "score5-${testId}" ) shouldBe 
+			reinforceCard2WasDeleted ReinforceCard selectBy ( reinforceCardId: "score0-${testId}" ) shouldBe null
+			card4WasNotPostponed ScheduledCard selectBy (scheduledCardId: "c4-${testId}-sc1-${testId}") shouldBe 
 			{
 				boxId: "boxId-${testId}",
 				cardId: "c4-${testId}",
 				count: 1,
-				createdDate: "20200418 16:55" "yyyyMMdd HH:mm",
+				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				ef: "2.6F",
 				interval: 6,
 				lastQuality: 5,
 				n: 2,
-				quality: null,
-				scheduledCardId: "score5-${testId}",
-				scheduledDate: "20200425 16:55" "yyyyMMdd HH:mm",
-				scoredDate: null
+				scheduledCardId: "c4-${testId}-sc1-${testId}",
+				scheduledDate: "20200424 16:55" "yyyyMMdd HH:mm",
+				scoredDate: "20200418 16:55" "yyyyMMdd HH:mm"
 			}
 
 	InitMyBoxesForDayTodayAtMidnightInUTCNull
@@ -502,7 +437,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -517,7 +451,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -532,7 +465,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -551,50 +483,47 @@ scenarios
 				authorization "Annette-${testId}" : "password"
 		THEN 200
 		persistence
-			card1WasPostponed ScheduledCard selectBy ( scheduledCardId: "score0-${testId}" ) shouldBe 
+			card1WasPostponed ScheduledCard selectBy ( scheduledCardId: "c1-${testId}-sc1-${testId}" ) shouldBe 
 			{
 				boxId: "boxId-${testId}",
 				cardId: "c1-${testId}",
 				count: 1,
-				createdDate: "20200418 16:30" "yyyyMMdd HH:mm",
+				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				ef: "1.7F",
 				interval: 1,
 				lastQuality: 0,
 				n: 0,
-				quality: null,
-				scheduledCardId: "score0-${testId}",
-				scheduledDate: "20200419 16:30" "yyyyMMdd HH:mm",
-				scoredDate: null
+				scheduledCardId: "c1-${testId}-sc1-${testId}",
+				scheduledDate: "20200419 17:00" "yyyyMMdd HH:mm",
+				scoredDate: "20200418 16:30" "yyyyMMdd HH:mm"
 			}
-			card3WasPostponed ScheduledCard selectBy ( scheduledCardId: "score1-${testId}" ) shouldBe 
+			card3WasPostponed ScheduledCard selectBy ( scheduledCardId: "c3-${testId}-sc1-${testId}" ) shouldBe 
 			{
 				boxId: "boxId-${testId}",
 				cardId: "c3-${testId}",
 				count: 1,
-				createdDate: "20200418 16:35" "yyyyMMdd HH:mm",
+				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				ef: "1.96F",
 				interval: 1,
 				lastQuality: 1,
 				n: 0,
-				quality: null,
-				scheduledCardId: "score1-${testId}",
-				scheduledDate: "20200419 16:35" "yyyyMMdd HH:mm",
-				scoredDate: null
+				scheduledCardId: "c3-${testId}-sc1-${testId}",
+				scheduledDate: "20200419 17:00" "yyyyMMdd HH:mm",
+				scoredDate: "20200418 16:35" "yyyyMMdd HH:mm"
 			}
-			card4WasPostponed ScheduledCard selectBy ( scheduledCardId: "score5-${testId}" ) shouldBe 
+			card4WasNotPostponed ScheduledCard selectBy ( scheduledCardId: "c4-${testId}-sc1-${testId}" ) shouldBe 
 			{
 				boxId: "boxId-${testId}",
 				cardId: "c4-${testId}",
 				count: 1,
-				createdDate: "20200418 16:55" "yyyyMMdd HH:mm",
+				createdDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				ef: "2.6F",
 				interval: 6,
 				lastQuality: 5,
 				n: 2,
-				quality: null,
-				scheduledCardId: "score5-${testId}",
+				scheduledCardId: "c4-${testId}-sc1-${testId}",
 				scheduledDate: "20200424 16:55" "yyyyMMdd HH:mm",
-				scoredDate: null
+				scoredDate: "20200418 16:55" "yyyyMMdd HH:mm"
 			}
 
 	InitMyBoxesForDayArchived
@@ -619,7 +548,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -634,7 +562,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -649,7 +576,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null

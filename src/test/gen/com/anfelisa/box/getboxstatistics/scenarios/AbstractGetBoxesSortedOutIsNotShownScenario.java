@@ -465,11 +465,11 @@ public abstract class AbstractGetBoxesSortedOutIsNotShownScenario extends BaseSc
 		this.callSquishyDataProviderPutSystemTime(uuid, LocalDateTime.parse("20200419 16:35", DateTimeFormatter.ofPattern("yyyyMMdd HH:mm")));
 		com.anfelisa.box.data.ScoreCardPayload payload_0 = objectMapper.readValue("{" +
 			"\"scoredCardQuality\" : 0," + 
-			"\"scheduledCardId\" : \"score1-1-" + this.getTestId() + "\"} ",
+			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"} ",
 				com.anfelisa.box.data.ScoreCardPayload.class);
 		com.anfelisa.box.models.ScoreCardModel model_0 = objectMapper.readValue("{" +
 			"\"scoredCardQuality\" : 0," + 
-			"\"scheduledCardId\" : \"score1-1-" + this.getTestId() + "\"} ", com.anfelisa.box.models.ScoreCardModel.class);
+			"\"scheduledCardId\" : \"c1-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"} ", com.anfelisa.box.models.ScoreCardModel.class);
 		Data<com.anfelisa.box.models.ScoreCardModel> data_0 = new Data<com.anfelisa.box.models.ScoreCardModel>(uuid);
 		data_0.setModel(model_0);
 		HttpResponse<com.anfelisa.box.data.ScoreCardResponse> response = 

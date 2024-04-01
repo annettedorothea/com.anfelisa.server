@@ -752,7 +752,7 @@ public abstract class AbstractDeleteCascadesScenario extends BaseScenario {
 		filterMap.put("boxId", "adminBox-" + this.getTestId() + "");
 		int actual = daoProvider.getScheduledCardDao().filterAndCountBy(handle, filterMap);
 		
-		assertThat(actual, 2);
+		assertThat(actual, 1);
 	
 		LOG.info("THEN: scheduledCardsOfOtherUserWereNotDeleted passed");
 	}

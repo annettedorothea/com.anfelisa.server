@@ -382,11 +382,11 @@ public abstract class AbstractScoreCard3WhenNIs2Scenario extends BaseScenario {
 		this.callSquishyDataProviderPutSystemTime(uuid, LocalDateTime.parse("20200419 16:55", DateTimeFormatter.ofPattern("yyyyMMdd HH:mm")));
 		com.anfelisa.box.data.ScoreCardPayload payload_0 = objectMapper.readValue("{" +
 			"\"scoredCardQuality\" : 3," + 
-			"\"scheduledCardId\" : \"score5-" + this.getTestId() + "\"} ",
+			"\"scheduledCardId\" : \"c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"} ",
 				com.anfelisa.box.data.ScoreCardPayload.class);
 		com.anfelisa.box.models.ScoreCardModel model_0 = objectMapper.readValue("{" +
 			"\"scoredCardQuality\" : 3," + 
-			"\"scheduledCardId\" : \"score5-" + this.getTestId() + "\"} ", com.anfelisa.box.models.ScoreCardModel.class);
+			"\"scheduledCardId\" : \"c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"} ", com.anfelisa.box.models.ScoreCardModel.class);
 		Data<com.anfelisa.box.models.ScoreCardModel> data_0 = new Data<com.anfelisa.box.models.ScoreCardModel>(uuid);
 		data_0.setModel(model_0);
 		HttpResponse<com.anfelisa.box.data.ScoreCardResponse> response = 
@@ -466,21 +466,20 @@ public abstract class AbstractScoreCard3WhenNIs2Scenario extends BaseScenario {
 	
 	
 	private void newScheduledCardWasCreated() throws Exception {
-		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "n2-" + this.getTestId() + "");
+		com.anfelisa.box.models.ScheduledCardModel actual = daoProvider.getScheduledCardDao().selectByScheduledCardId(handle, "c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "");
 		
 		com.anfelisa.box.models.ScheduledCardModel expected = objectMapper.readValue("{" +
 			"\"boxId\" : \"boxId-" + this.getTestId() + "\"," + 
 			"\"cardId\" : \"c4-" + this.getTestId() + "\"," + 
 			"\"count\" : 2," + 
-			"\"createdDate\" : \"2020-04-19T16:55\"," + 
+			"\"createdDate\" : \"2020-04-18T10:30\"," + 
 			"\"ef\" : \"2.46F\"," + 
 			"\"interval\" : 16," + 
 			"\"lastQuality\" : 3," + 
 			"\"n\" : 3," + 
-			"\"quality\" : null," + 
-			"\"scheduledCardId\" : \"n2-" + this.getTestId() + "\"," + 
+			"\"scheduledCardId\" : \"c4-" + this.getTestId() + "-sc1-" + this.getTestId() + "\"," + 
 			"\"scheduledDate\" : \"2020-05-05T16:55\"," + 
-			"\"scoredDate\" : null} ",
+			"\"scoredDate\" : \"2020-04-19T16:55\"} ",
 		com.anfelisa.box.models.ScheduledCardModel.class);
 		assertThat(actual, expected);
 	

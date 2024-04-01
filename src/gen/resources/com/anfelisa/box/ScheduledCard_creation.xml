@@ -29,9 +29,6 @@
 	<column name="lastQuality" type="integer">
 		<constraints    />
 	</column>
-	<column name="quality" type="integer">
-		<constraints    />
-	</column>
 	<column name="scoredDate" type="timestamp with time zone">
 		<constraints    />
 	</column>

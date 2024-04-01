@@ -267,7 +267,7 @@ scenarios
 				systemTime "20200419 16:35" "yyyyMMdd HH:mm"
 				{
 					scoredCardQuality: 0,
-					scheduledCardId: "score1-1-${testId}"
+					scheduledCardId: "c1-${testId}-sc1-${testId}"
 				}
 				authorization "Annette-${testId}" : "password"
 		THEN 200

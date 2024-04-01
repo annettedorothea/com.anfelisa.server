@@ -27,7 +27,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -42,7 +41,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -57,7 +55,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -67,10 +64,10 @@ scenarios
 
 	ScheduleScoredCardAgain
 		GIVEN
-			com.anfelisa.box.scorecard.ScoreCard0
+			com.anfelisa.box.sortcardsout.SortCardsOut
 		WHEN
 			com.anfelisa.box.ScheduleCards
-				uuid "again-${testId}"
+				uuid "a-${testId}"
 				systemTime "20200418 17:30" "yyyyMMdd HH:mm"
 				{
 					cardIds: ["c1-${testId}"],
@@ -79,18 +76,17 @@ scenarios
 				authorization "Annette-${testId}" : "password"
 		THEN 200
 		persistence
-			scoredCardWasScheduledForToday ScheduledCard selectBy ( scheduledCardId: "score0-${testId}" ) shouldBe 
+			scoredCardWasScheduledForToday ScheduledCard selectBy ( scheduledCardId: "c1-${testId}-a-${testId}" ) shouldBe 
 			{
 				boxId: "boxId-${testId}",
 				cardId: "c1-${testId}",
-				count: 1,
-				createdDate: "20200418 16:30" "yyyyMMdd HH:mm",
-				ef: "1.7F",
+				count: 0,
+				createdDate: "20200418 17:30" "yyyyMMdd HH:mm",
+				ef: "2.5F",
 				interval: 1,
-				lastQuality: 0,
-				n: 0,
-				quality: null,
-				scheduledCardId: "score0-${testId}",
+				lastQuality: null,
+				n: 1,
+				scheduledCardId: "c1-${testId}-a-${testId}",
 				scheduledDate: "20200418 17:30" "yyyyMMdd HH:mm",
 				scoredDate: null
 			}
@@ -121,7 +117,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 17:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -132,7 +127,7 @@ scenarios
 			com.anfelisa.box.sortcardsout.SortCardsOutWithScoredAndReinforce
 		WHEN
 			com.anfelisa.box.ScheduleCards
-				uuid "again-${testId}"
+				uuid "a-${testId}"
 				systemTime "20200420 09:30" "yyyyMMdd HH:mm"
 				{
 					cardIds: ["c1-${testId}"],
@@ -141,18 +136,17 @@ scenarios
 				authorization "Annette-${testId}" : "password"
 		THEN 200
 		persistence
-			cardWasScheduled ScheduledCard selectBy (scheduledCardId: "score0-${testId}") shouldBe 
+			cardWasScheduled ScheduledCard selectBy (scheduledCardId: "c1-${testId}-a-${testId}") shouldBe 
 			{
 				boxId: "boxId-${testId}",
 				cardId: "c1-${testId}",
-				count: 1,
-				createdDate: "20200418 16:30" "yyyyMMdd HH:mm",
-				ef: "1.7F",
+				count: 0,
+				createdDate: "20200420 09:30" "yyyyMMdd HH:mm",
+				ef: "2.5F",
 				interval: 1,
-				lastQuality: 0,
-				n: 0,
-				quality: null,
-				scheduledCardId: "score0-${testId}",
+				lastQuality: null,
+				n: 1,
+				scheduledCardId: "c1-${testId}-a-${testId}",
 				scheduledDate: "20200420 09:30" "yyyyMMdd HH:mm",
 				scoredDate: null
 			}
@@ -181,7 +175,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c6-${testId}-sc6-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -211,7 +204,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -226,7 +218,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -241,7 +232,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -256,7 +246,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c2-${testId}-s12-${testId}",
 				scheduledDate: "20200419 12:20" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -271,7 +260,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c5-${testId}-s12-${testId}",
 				scheduledDate: "20200419 12:20" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -301,7 +289,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c1-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -316,7 +303,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c3-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null
@@ -331,7 +317,6 @@ scenarios
 				interval: 1,
 				lastQuality: null,
 				n: 1,
-				quality: null,
 				scheduledCardId: "c4-${testId}-sc1-${testId}",
 				scheduledDate: "20200418 10:30" "yyyyMMdd HH:mm",
 				scoredDate: null

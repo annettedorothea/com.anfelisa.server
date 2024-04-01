@@ -18,7 +18,9 @@ import de.acegen.AbstractModel;
 @SuppressWarnings("unused")
 public class PostponeCardsModel extends AbstractModel {
 
-	private String boxId;
+	private String scheduledCardId;
+
+	private java.time.LocalDateTime scheduledDate;
 
 	
 	private Boolean frozen = false;
@@ -27,22 +29,41 @@ public class PostponeCardsModel extends AbstractModel {
 	}
 
 	public PostponeCardsModel(
-		@JsonProperty("boxId") String boxId
+		@JsonProperty("scheduledCardId") String scheduledCardId,
+		@JsonProperty("scheduledDate") java.time.LocalDateTime scheduledDate
 	) {
-		this.boxId = boxId;
+		this.scheduledCardId = scheduledCardId;
+		this.scheduledDate = scheduledDate;
 	}
 
 	@JsonProperty
-	public String getBoxId() {
-		return this.boxId;
+	public String getScheduledCardId() {
+		return this.scheduledCardId;
 	}
 	
 	@JsonProperty
-	public void setBoxId(String boxId) {
+	public void setScheduledCardId(String scheduledCardId) {
 		if (this.frozen) {
-			throw new RuntimeException("boxId is frozen");
+			throw new RuntimeException("scheduledCardId is frozen");
 		}
-		this.boxId = boxId;
+		this.scheduledCardId = scheduledCardId;
+	}
+	
+	@JsonProperty
+	@JsonSerialize(converter = DateTimeToStringConverter.class)
+	@JsonDeserialize(converter = StringToDateTimeConverter.class)
+	public java.time.LocalDateTime getScheduledDate() {
+		return this.scheduledDate;
+	}
+	
+	@JsonProperty
+	@JsonSerialize(converter = DateTimeToStringConverter.class)
+	@JsonDeserialize(converter = StringToDateTimeConverter.class)
+	public void setScheduledDate(java.time.LocalDateTime scheduledDate) {
+		if (this.frozen) {
+			throw new RuntimeException("scheduledDate is frozen");
+		}
+		this.scheduledDate = scheduledDate;
 	}
 	
 	
@@ -55,7 +76,8 @@ public class PostponeCardsModel extends AbstractModel {
 	public static PostponeCardsModel generateTestData() {
 		java.util.Random random = new java.util.Random();
 		PostponeCardsModel testData = new PostponeCardsModel();
-		testData.setBoxId(randomString(random));
+		testData.setScheduledCardId(randomString(random));
+		testData.setScheduledDate(random.nextBoolean() ? java.time.LocalDateTime.now().plusMinutes(random.nextInt(60)) : java.time.LocalDateTime.now().minusMinutes(random.nextInt(60)) );
 		return testData;
 	}
 	

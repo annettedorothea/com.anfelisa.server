@@ -51,7 +51,7 @@ public class SortCardsOutCommand extends AbstractSortCardsOutCommand {
 					throwIllegalArgumentException("cardDoesNotExist");
 				}
 				ScheduledCardModel scheduledCard = daoProvider.getScheduledCardDao()
-						.selectUnscoredByCardIdAndBoxId(readonlyHandle, cardId, box.getBoxId());
+						.selectByCardIdAndBoxId(readonlyHandle, cardId, box.getBoxId());
 				if (scheduledCard != null) {
 					data.getModel().getSortedOutScheduledCardIds().add(scheduledCard.getScheduledCardId());
 					List<ReinforceCardModel> allOfCard = daoProvider.getReinforceCardDao()

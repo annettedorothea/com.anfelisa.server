@@ -329,10 +329,10 @@ public abstract class BaseScenario extends AbstractBaseScenario {
 
 	@Override
 	protected String authorization(String username, String password) {
+		username = username.replace("${testId}", testId);
 		String userToken = tokenUserMap.get(username);
 		if (userToken == null) {
 			String uuid = randomUUID();
-			username = username.replace("${testId}", testId);
 			GetTokenPayload payload = new GetTokenPayload(username, password);
 			HttpResponse<com.anfelisa.user.data.GetTokenResponse> response = this.httpPut(
 					"/user/token",
